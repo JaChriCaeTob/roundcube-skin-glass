@@ -1,0 +1,142 @@
+// Glass skin: Elastic 1.6 compiled with a custom palette + glass overrides.
+// Build: see build.md
+@import "styles";
+
+// ---------- Default palette (violet / navy) ----------
+@color-main:                       #5b46b8;
+@color-link:                       #8f7fe8;
+@color-taskmenu-background:        #14132b;
+@color-taskmenu-button-action:     #9d8cff;
+@color-taskmenu-button-action-hover: #b9adff;
+@color-taskmenu-button-selected-background: #2d2563;
+@color-taskmenu-button-background-hover:    #2d2563;
+@color-layout-header-background:   #eef0fa;
+
+@color-dark-main:                  #5b46b8;
+@color-dark-background:            #171a3d;
+@color-dark-font:                  #dfe3ee;
+@color-dark-border:                #3b4278;
+@color-dark-list-selected:         #ffffff;
+@color-dark-list-selected-background: #3a3f8f;
+@color-dark-list-border:           #262b5e;
+@color-dark-input-border:          #4a5296;
+@color-dark-input-background:      #1c2048;
+@color-dark-input-background-focus:#232857;
+@color-dark-input-addon-background:#2c3270;
+@color-dark-input-border-focus:    #8f7fe8;
+@color-dark-btn-secondary-background: #3b4278;
+@color-dark-popover-background:    #1a1d46;
+@color-dark-popover-border:        #4a5296;
+@color-dark-scrollbar-thumb:       #4a5296;
+@color-dark-scrollbar-track:       #1c2048;
+
+// ---------- Glass ----------
+// Runtime-adjustable via CSS variables (set by glass.js from localStorage)
+:root {
+    --g-accent: #5b46b8;
+    --g-bg1: #232b66;
+    --g-bg2: #14132b;
+    --g-bg3: #2d2563;
+    --g-alpha: .38;
+    --g-blur: 16px;
+}
+
+@glass-blur: ~"blur(var(--g-blur)) saturate(150%)";
+@panel:      ~"color-mix(in srgb, var(--g-bg1) calc(var(--g-alpha) * 100%), transparent)";
+@panel-head: ~"color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .2) * 100%), transparent)";
+@panel-pop:  ~"color-mix(in srgb, var(--g-bg2) 88%, transparent)";
+
+html body {
+    background:
+        radial-gradient(ellipse at 10% 15%, var(--g-bg1), transparent 60%),
+        radial-gradient(ellipse at 90% 10%, var(--g-bg2), transparent 55%),
+        radial-gradient(ellipse at 85% 95%, var(--g-bg3), transparent 60%),
+        var(--g-bg2) !important;
+    background-attachment: fixed !important;
+}
+
+html:not(.dark-mode) body {
+    background:
+        radial-gradient(ellipse at 10% 15%, ~"color-mix(in srgb, var(--g-bg1) 22%, white)", transparent 60%),
+        radial-gradient(ellipse at 90% 10%, ~"color-mix(in srgb, var(--g-bg3) 22%, white)", transparent 55%),
+        radial-gradient(ellipse at 85% 95%, ~"color-mix(in srgb, var(--g-accent) 22%, white)", transparent 60%),
+        ~"color-mix(in srgb, var(--g-bg3) 15%, white)" !important;
+    background-attachment: fixed !important;
+}
+
+html.dark-mode body {
+    #layout, #layout > div { background: transparent !important; }
+
+    #layout-sidebar, #layout-list, #layout-content:not(.no-navbar) {
+        background: @panel !important;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+    }
+    #layout > div > .header, .searchbar, .footer, .formbuttons {
+        background: @panel-head !important;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+    }
+    .popover .popover-content, .popover, .ui-dialog, .modal-content {
+        background: @panel-pop !important;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border-radius: 14px;
+    }
+    table.messagelist td, .listing li, .treelist li { background: transparent; }
+}
+
+html:not(.dark-mode) body {
+    #layout-sidebar, #layout-list, #layout-content:not(.no-navbar) {
+        background: rgba(255, 255, 255, .45) !important;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+    }
+    #layout > div > .header, .searchbar, .footer, .formbuttons {
+        background: rgba(255, 255, 255, .6) !important;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+    }
+}
+
+// Accent colour (overrides the compiled default #5b46b8)
+html body {
+    .btn-primary, .btn.btn-primary, a.btn-primary {
+        background-color: var(--g-accent) !important;
+        border-color: var(--g-accent) !important;
+    }
+    .form-control:focus, .custom-select:focus {
+        border-color: var(--g-accent) !important;
+    }
+    .custom-control-input:checked ~ .custom-control-label::before {
+        background-color: var(--g-accent) !important;
+        border-color: var(--g-accent) !important;
+    }
+    table.messagelist tr.selected td,
+    .listing li.selected > a, .treelist li.selected > a, .treelist li.focused > a {
+        background-color: ~"color-mix(in srgb, var(--g-accent) 60%, var(--g-bg2))" !important;
+    }
+    #layout-menu {
+        background-color: ~"color-mix(in srgb, var(--g-bg2) 92%, black)" !important;
+    }
+    #taskmenu a.selected, #taskmenu a:hover, #taskmenu a:focus {
+        background-color: ~"color-mix(in srgb, var(--g-accent) 45%, transparent)" !important;
+    }
+}
+
+// Login card
+body.task-login {
+    #layout-content { background: transparent !important; }
+    #logo { max-height: 130px; filter: drop-shadow(0 4px 16px rgba(0, 0, 0, .35)); }
+    #login-form {
+        background: @panel;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border: 1px solid rgba(255, 255, 255, .13);
+        border-radius: 18px;
+        box-shadow: 0 10px 36px rgba(5, 5, 25, .45);
+        padding: 1.75rem 1.75rem 1.25rem;
+    }
+}
+
+.btn, .form-control, .custom-select { border-radius: 10px; }

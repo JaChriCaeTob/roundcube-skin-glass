@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style type="text/css">
+html, body { height: 100%; overflow: hidden; margin: 0; }
+body {
+  background:
+    radial-gradient(ellipse at 10% 15%, #dbe7ff, transparent 60%),
+    radial-gradient(ellipse at 90% 10%, #f1e3ff, transparent 55%),
+    radial-gradient(ellipse at 85% 95%, #d9f5ee, transparent 60%),
+    #f1e3ff;
+}
+html.dark-mode > body {
+  background:
+    radial-gradient(ellipse at 10% 15%, #232b66, transparent 60%),
+    radial-gradient(ellipse at 90% 10%, #14132b, transparent 55%),
+    radial-gradient(ellipse at 85% 95%, #2d2563, transparent 60%),
+    #14132b;
+}
+html:not(.dark-mode) body:before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0; right: 0;
+  background: rgba(255, 255, 255, .6);
+}
+</style>
+<script>
+  try {
+    if (document.cookie.indexOf('colorMode=dark') > -1
+      || (document.cookie.indexOf('colorMode=light') === -1 && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    ) {
+      document.documentElement.className += ' dark-mode';
+    }
+  } catch (e) { }
+</script>
+</head>
+<body></body>
+</html>

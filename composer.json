@@ -1,0 +1,21 @@
+{
+    "name": "jacobtobies/glass",
+    "description": "Glass: a frosted-glass skin for Roundcube Webmail, based on Elastic, with adjustable colours",
+    "type": "roundcube-skin",
+    "keywords": ["roundcube", "roundcubemail", "skin", "theme", "glass", "glassmorphism", "elastic", "dark-mode"],
+    "homepage": "https://github.com/JaChriCaeTob/roundcube-skin-glass",
+    "license": "CC-BY-SA-3.0",
+    "authors": [
+        {
+            "name": "Jacob Tobies",
+            "homepage": "https://jacobtobies.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/JaChriCaeTob/roundcube-skin-glass/issues",
+        "source": "https://github.com/JaChriCaeTob/roundcube-skin-glass"
+    },
+    "require": {
+        "roundcube/plugin-installer": ">=0.3.0"
+    }
+}
