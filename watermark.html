@@ -4,20 +4,26 @@
 <meta charset="UTF-8">
 <title></title>
 <style type="text/css">
+:root {
+  --g-accent: #5b46b8;
+  --g-bg1: #232b66;
+  --g-bg2: #14132b;
+  --g-bg3: #2d2563;
+}
 html, body { height: 100%; overflow: hidden; margin: 0; }
 body {
   background:
-    radial-gradient(ellipse at 10% 15%, #dbe7ff, transparent 60%),
-    radial-gradient(ellipse at 90% 10%, #f1e3ff, transparent 55%),
-    radial-gradient(ellipse at 85% 95%, #d9f5ee, transparent 60%),
-    #f1e3ff;
+    radial-gradient(ellipse at 10% 15%, color-mix(in srgb, var(--g-bg1) 22%, white), transparent 60%),
+    radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--g-bg3) 22%, white), transparent 55%),
+    radial-gradient(ellipse at 85% 95%, color-mix(in srgb, var(--g-accent) 22%, white), transparent 60%),
+    color-mix(in srgb, var(--g-bg3) 15%, white);
 }
 html.dark-mode > body {
   background:
-    radial-gradient(ellipse at 10% 15%, #232b66, transparent 60%),
-    radial-gradient(ellipse at 90% 10%, #14132b, transparent 55%),
-    radial-gradient(ellipse at 85% 95%, #2d2563, transparent 60%),
-    #14132b;
+    radial-gradient(ellipse at 10% 15%, var(--g-bg1), transparent 60%),
+    radial-gradient(ellipse at 90% 10%, var(--g-bg2), transparent 55%),
+    radial-gradient(ellipse at 85% 95%, var(--g-bg3), transparent 60%),
+    var(--g-bg2);
 }
 html:not(.dark-mode) body:before {
   content: "";
@@ -34,6 +40,33 @@ html:not(.dark-mode) body:before {
       document.documentElement.className += ' dark-mode';
     }
   } catch (e) { }
+
+  // Follow the colours chosen in Settings > Colours (Glass)
+  (function () {
+    var KEY = 'glass-colors';
+    var NAMES = ['accent', 'bg1', 'bg2', 'bg3'];
+    function apply() {
+      try {
+        var c = JSON.parse(localStorage.getItem(KEY) || '{}');
+        var s = document.documentElement.style;
+        NAMES.forEach(function (k) {
+          if (c[k]) { s.setProperty('--g-' + k, c[k]); }
+        });
+      } catch (e) { }
+    }
+    apply();
+    window.addEventListener('storage', function (e) { if (e.key === KEY) { apply(); } });
+    // Live preview while the colour panel is open in the parent window
+    try {
+      var top = window.parent.document.documentElement;
+      new MutationObserver(function () {
+        NAMES.forEach(function (k) {
+          var v = top.style.getPropertyValue('--g-' + k);
+          if (v) { document.documentElement.style.setProperty('--g-' + k, v); }
+        });
+      }).observe(top, { attributes: true, attributeFilter: ['style'] });
+    } catch (e) { }
+  }());
 </script>
 </head>
 <body></body>
