@@ -54,7 +54,6 @@ ul.treelist li div.treetoggle:before,
 .messagelist span.attachment span,
 .messagelist span.flagged:before,
 .messagelist tr.flaggedroot:not(:hover) span.unflagged:before,
-.messagelist tr:hover span.unflagged:before,
 .contactlist td.contact:before,
 .contactlist td.contactgroup:before,
 .contactlist li a:before,
@@ -1456,7 +1455,7 @@ html.touch .btn:focus {
   box-sizing: initial;
 }
 .ui-widget-content .ui-icon.ui-resizable-se {
-  background: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill%3D%22%23888%22%20d%3D%22M6.7%2016L16%206.7V5.3L5.3%2016zM9.7%2016L16%209.7V8.3L8.3%2016zM12.7%2016l3.3-3.3v-1.4L11.3%2016zM15.7%2016l.3-.3v-1.4L14.3%2016z%22%2F%3E%0A%3C%2Fsvg%3E%0A");
+  background: url("../images/corner-handle.svg");
 }
 /* FIXME: why do I need !important here? */
 @media screen and (max-width: 480px) {
@@ -3096,6 +3095,35 @@ ul.listing.simplelist li {
   font-weight: bold;
   color: #737677;
 }
+.listing-hover-menu {
+  position: absolute;
+  right: 5px;
+  top: -1000px;
+  height: 2.4em;
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 0.25em;
+  box-shadow: 0 0 5px lightgrey;
+  border-radius: 0.25em;
+}
+.listing-hover-menu a.button {
+  cursor: pointer;
+  display: inline-block;
+  width: 1.5em;
+  line-height: 1;
+  margin: 0.25em 0.25em;
+  color: #2c363a;
+}
+.listing-hover-menu a.button:hover {
+  background: transparent;
+}
+.listing-hover-menu span.txt {
+  font-size: 90%;
+  color: #737677;
+  display: inline-block;
+  vertical-align: middle;
+  margin: -1.25em 0.25em 0;
+}
 html.touch .listing:not(.toolbar) li,
 html.touch .listing tbody td {
   line-height: 47px;
@@ -3178,9 +3206,30 @@ html.touch td.selection {
 .listing.iconized li > i:before {
   content: "\f007";
   margin-left: 0.5rem;
+  line-height: normal;
 }
 .listing.iconized li.group > i:before {
   content: "\f0c0";
+}
+#rcmKSearchpane > ul > li {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  padding: 0.5em 0;
+}
+#rcmKSearchpane > ul > li > span.fields {
+  display: flex;
+  flex-flow: row wrap;
+  width: auto;
+  overflow: hidden;
+  margin: 0 0.25em;
+}
+#rcmKSearchpane > ul > li > span.fields > span.field {
+  flex: 0 0 100%;
+  font-size: 1rem;
+  line-height: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 html.ie11 .listing.iconized li a:before {
   font-size: 1.25rem;
@@ -3464,6 +3513,7 @@ table.fixedcopy {
   cursor: pointer;
 }
 .messagelist tr.flagged td,
+.messagelist tr.flagged span.size,
 .messagelist tr.flagged td.subject span.subject a,
 .messagelist tr.flagged td.subject span.date,
 .messagelist tr.flagged td.subject span.fromto {
@@ -3498,7 +3548,6 @@ table.fixedcopy {
 }
 .messagelist td.subject span.msgicon.status.unread:before {
   content: "\f111";
-  color: #ffd452;
   font-size: 0.5rem;
 }
 .messagelist td.subject span.msgicon.status.unreadchildren:before {
@@ -3528,14 +3577,6 @@ table.fixedcopy {
   opacity: 0.5;
   margin: 0 -0.1em 0 -1.25em;
 }
-.messagelist tr.deleted td.subject span.msgicon.status:before {
-  content: "\f05e" !important;
-  font-weight: 900 !important;
-  font-size: 1rem;
-}
-.messagelist tr.deleted td.subject span.msgicon.status:after {
-  display: none !important;
-}
 .messagelist span.attachment span {
   color: rgba(115, 118, 119, 0.75);
 }
@@ -3561,30 +3602,14 @@ table.fixedcopy {
   content: "\f024";
   color: rgba(115, 118, 119, 0.75);
 }
-.messagelist tr:hover span.unflagged:before {
-  content: "\f024";
-  font-weight: 400;
-}
 .messagelist span.size {
   display: none;
-}
-.messagelist tr:hover span.date {
-  display: none;
-}
-.messagelist tr:hover span.size {
-  display: inline;
 }
 .messagelist.sort-size span.date {
   display: none;
 }
 .messagelist.sort-size span.size {
   display: inline;
-}
-.messagelist.sort-size tr:hover span.date {
-  display: inline;
-}
-.messagelist.sort-size tr:hover span.size {
-  display: none;
 }
 html.layout-phone .messagelist tr,
 html.touch .messagelist tr {
@@ -3994,7 +4019,7 @@ input.smart-upload {
   margin: 0;
 }
 .propform .addfield select {
-  width: 8rem;
+  width: fit-content;
   margin-top: 0.5rem;
 }
 .propform .form-text {
@@ -4521,7 +4546,7 @@ fieldset .file-upload {
   padding-bottom: 0.5rem !important;
 }
 .file-upload.droptarget:after {
-  content: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20960%20560%22%3E%0A%3Cpath%20fill%3D%22%23d4dbde%22%20d%3D%22M690%20245c0%209.2-3.5%2017.9-10.1%2024.9l-175%20175c-6.6%206.6-15.3%2010.1-24.9%2010.1-9.2%200-18.4-3.5-24.9-10.1l-175-175c-6.6-7-10.1-15.8-10.1-24.9%200-4.4.9-9.2%202.6-13.6C277.9%20218.3%20291%20210%20305%20210h87.5V35c0-19.2%2015.8-35%2035-35h105c19.2%200%2035%2015.8%2035%2035v175H655c14%200%2027.1%208.3%2032.4%2021.4%201.7%204.4%202.6%209.2%202.6%2013.6zm0%20245H270V350h-70v140c0%2038.5%2031.5%2070%2070%2070h420c38.5%200%2070-31.5%2070-70V350h-70v140z%22%2F%3E%0A%3C%2Fsvg%3E%0A");
+  content: url("../images/download.svg");
   width: 10rem;
   margin: 5rem auto 0 auto;
   display: block;
@@ -4801,6 +4826,10 @@ body > li.recipient.ui-sortable-helper.ui-sortable-helper {
 /*** Bootstrap style overrides and improvements ***/
 .form-control {
   color: #2c363a;
+}
+.form-control.custom-select {
+  padding-right: 1.75rem;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 0.75rem center / 8px 10px;
 }
 .form-control:focus {
   color: #2c363a;
@@ -5414,7 +5443,6 @@ html.layout-phone .image-selector .attachmentslist {
   font-size: 13px;
   width: 100% !important;
   padding-top: 40px;
-  resize: none;
 }
 .html-editor > iframe {
   border-radius: 0.3rem;
@@ -5778,8 +5806,34 @@ body.status-flagged #message-header > .subject:before {
   display: block;
   margin-top: 1em;
 }
+.message-htmlpart *,
+.message-htmlpart ::after,
+.message-htmlpart ::before {
+  box-sizing: initial;
+}
 #compose-attachments {
   margin: 1rem 1rem 0 1rem;
+}
+.suspicious-address-warning:before {
+  font-size: 1.25em;
+  display: block;
+  float: left;
+  margin: 0 0.25rem 0 0;
+  width: 1.18em;
+  height: 1em;
+  font-family: 'Icons';
+  font-style: normal;
+  font-weight: 900;
+  text-decoration: inherit;
+  text-align: center;
+  speak: none;
+  font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  float: none;
+  display: inline-block;
+  content: "\f071";
+  color: #ffd452;
 }
 #composestatusbar {
   opacity: 0.3;
@@ -6090,9 +6144,6 @@ html.dark-mode .messagelist tr:not(.flagged):not(.deleted) td.subject span.msgic
   color: #dfe3ee;
   color: hsl(from var(--g-bg1) h calc(s * 0.638) 90.4%);
 }
-html.dark-mode .messagelist tr:not(.flagged):not(.deleted) td.subject span.msgicon.status.unread::before {
-  color: #b88a00;
-}
 html.dark-mode .messagelist tr:not(.flagged):not(.deleted) span.flag {
   color: #dfe3ee;
   color: hsl(from var(--g-bg1) h calc(s * 0.638) 90.4%);
@@ -6339,6 +6390,36 @@ html.dark-mode .CodeMirror-gutters {
 html.dark-mode .CodeMirror-activeline-background {
   background: #3a3f8f;
   background: hsl(from var(--g-accent) h calc(s * 0.961) 39.4%);
+}
+html.dark-mode .CodeMirror-cursor {
+  border-left-color: #dfe3ee;
+  border-left-color: hsl(from var(--g-bg1) h calc(s * 0.638) 90.4%);
+}
+html.dark-mode .cm-s-default .cm-keyword {
+  color: #c792ea;
+  color: hsl(from var(--g-accent) h calc(s * 1.538) 74.5%);
+}
+html.dark-mode .cm-s-default .cm-atom,
+html.dark-mode .cm-s-default .cm-builtin,
+html.dark-mode .cm-s-default .cm-def {
+  color: #82aaff;
+  color: hsl(from var(--g-bg1) h calc(s * 2.083) 75.5%);
+}
+html.dark-mode .cm-s-default .cm-number {
+  color: #f78c6c;
+}
+html.dark-mode .cm-s-default .cm-operator,
+html.dark-mode .cm-s-default .cm-variable-2 {
+  color: #89ddff;
+}
+html.dark-mode .cm-s-default .cm-string {
+  color: #c3e88d;
+}
+html.dark-mode .cm-s-default .cm-string-2 {
+  color: #ffcb6b;
+}
+html.dark-mode .cm-s-default .cm-comment {
+  color: #a0acb1;
 }
 html.dark-mode .skinselection .skinthumbnail {
   border-color: #4a5296;
@@ -6756,6 +6837,24 @@ html.dark-mode .bs-popover-bottom > .arrow::after {
   border-bottom-color: #4a5296;
   border-bottom-color: hsl(from var(--g-bg1) h calc(s * 0.707) 43.9%);
 }
+html.dark-mode .listing-hover-menu {
+  background-color: #1a1d46;
+  background-color: hsl(from var(--g-bg1) h calc(s * 0.955) 18.8%);
+  border-color: #3b4278;
+  border-color: hsl(from var(--g-bg1) h calc(s * 0.71) 35.1%);
+  box-shadow: 0 0 5px black;
+}
+html.dark-mode .listing-hover-menu a.button {
+  color: #dfe3ee;
+  color: hsl(from var(--g-bg1) h calc(s * 0.638) 90.4%);
+}
+html.dark-mode .listing-hover-menu a.button:hover {
+  background: transparent;
+}
+html.dark-mode .listing-hover-menu span.txt {
+  color: #9ca9cb;
+  color: hsl(from var(--g-bg1) h calc(s * 0.648) 70.4%);
+}
 html.dark-mode .nav-tabs {
   border-color: #3b4278;
   border-color: hsl(from var(--g-bg1) h calc(s * 0.71) 35.1%);
@@ -6961,7 +7060,6 @@ body.task-login #login-form {
 .custom-select {
   border-radius: 10px;
 }
-/* Unread messages: orange status indicator & visible row tint */
 html body .messagelist tr:not(.deleted) td.subject span.msgicon.status.unread:before,
 html body .messagelist tr:not(.deleted) td.subject span.msgicon.status.unreadchildren:before {
   color: #ff9500 !important;
