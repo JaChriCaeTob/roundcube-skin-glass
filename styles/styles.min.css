@@ -6961,3 +6961,24 @@ body.task-login #login-form {
 .custom-select {
   border-radius: 10px;
 }
+/* Unread messages: orange status indicator & visible row tint */
+html body .messagelist tr:not(.deleted) td.subject span.msgicon.status.unread:before,
+html body .messagelist tr:not(.deleted) td.subject span.msgicon.status.unreadchildren:before {
+  color: #ff9500 !important;
+  font-size: 0.6rem;
+}
+html.dark-mode body table.messagelist tr.unread:not(.selected):not(.deleted) td {
+  background-color: rgba(255, 149, 0, 0.14) !important;
+}
+html.dark-mode body table.messagelist tr.unread:not(.selected):not(.deleted):hover td {
+  background-color: rgba(255, 149, 0, 0.21) !important;
+}
+html:not(.dark-mode) body table.messagelist tr.unread:not(.selected):not(.deleted) td {
+  background-color: rgba(255, 149, 0, 0.13) !important;
+}
+html:not(.dark-mode) body table.messagelist tr.unread:not(.selected):not(.deleted):hover td {
+  background-color: rgba(255, 149, 0, 0.2) !important;
+}
+html body table.messagelist tr.unread:not(.deleted) td.subject span.fromto {
+  font-weight: 600;
+}
