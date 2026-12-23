@@ -6981,6 +6981,9 @@ html.dark-mode body .formbuttons {
   -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
   backdrop-filter: blur(var(--g-blur)) saturate(150%);
 }
+html.dark-mode body #layout > div > .header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
 html.dark-mode body .popover .popover-content,
 html.dark-mode body .popover,
 html.dark-mode body .ui-dialog,
@@ -7009,6 +7012,9 @@ html:not(.dark-mode) body .formbuttons {
   background: rgba(255, 255, 255, 0.6) !important;
   -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
   backdrop-filter: blur(var(--g-blur)) saturate(150%);
+}
+html:not(.dark-mode) body #layout > div > .header {
+  border-bottom-color: rgba(0, 0, 0, 0.07);
 }
 html body .btn-primary,
 html body .btn.btn-primary,
@@ -7079,4 +7085,609 @@ html:not(.dark-mode) body table.messagelist tr.unread:not(.selected):not(.delete
 }
 html body table.messagelist tr.unread:not(.deleted) td.subject span.fromto {
   font-weight: 600;
+}
+body.task-mail.action-preview #layout-content > .content.frame-content,
+body.task-mail.action-show #layout-content > .content.frame-content {
+  padding: 1.5rem 2rem 2.5rem;
+  box-sizing: border-box;
+}
+body.task-mail.action-preview #message-header,
+body.task-mail.action-show #message-header,
+body.task-mail.action-preview #message-content,
+body.task-mail.action-show #message-content {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.task-mail.action-preview #message-header,
+body.task-mail.action-show #message-header {
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem 1.2rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body.task-mail.action-preview #message-header > .subject,
+body.task-mail.action-show #message-header > .subject {
+  position: relative;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.9rem;
+  padding-right: 2.5rem;
+  word-break: break-word;
+}
+body.task-mail.action-preview #message-header > .subject a.extwin,
+body.task-mail.action-show #message-header > .subject a.extwin {
+  position: absolute;
+  top: -0.1rem;
+  right: 0;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  opacity: 0.68;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+body.task-mail.action-preview #message-header > .subject a.extwin:before,
+body.task-mail.action-show #message-header > .subject a.extwin:before {
+  float: none;
+  margin: 0;
+  width: auto;
+  height: auto;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+body.task-mail.action-preview #message-header > .subject a.extwin:hover,
+body.task-mail.action-show #message-header > .subject a.extwin:hover,
+body.task-mail.action-preview #message-header > .subject a.extwin:focus,
+body.task-mail.action-show #message-header > .subject a.extwin:focus {
+  opacity: 1;
+}
+body.task-mail.action-preview #message-header > .header,
+body.task-mail.action-show #message-header > .header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+body.task-mail.action-preview #message-header > .header img.contactphoto,
+body.task-mail.action-show #message-header > .header img.contactphoto {
+  margin: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+body.task-mail.action-preview #message-header > .header img.contactphoto.glass-avatar-hidden,
+body.task-mail.action-show #message-header > .header img.contactphoto.glass-avatar-hidden {
+  display: none !important;
+}
+body.task-mail.action-preview #message-header > .header .glass-avatar,
+body.task-mail.action-show #message-header > .header .glass-avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  user-select: none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--g-accent) 85%, white), color-mix(in srgb, var(--g-accent) 62%, var(--g-bg2)));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+body.task-mail.action-preview #message-header .header-content,
+body.task-mail.action-show #message-header .header-content {
+  min-height: 2.75rem;
+  min-width: 0;
+  flex: 1;
+}
+body.task-mail.action-preview #message-header .header-summary,
+body.task-mail.action-show #message-header .header-summary {
+  margin-top: 0.05rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+body.task-mail.action-preview #message-header .header-summary > span,
+body.task-mail.action-show #message-header .header-summary > span {
+  display: block;
+}
+body.task-mail.action-preview #message-header .header-summary a.rcmContactAddress,
+body.task-mail.action-show #message-header .header-summary a.rcmContactAddress {
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+body.task-mail.action-preview #message-header .header-summary a.rcmContactAddress .glass-addr-email,
+body.task-mail.action-show #message-header .header-summary a.rcmContactAddress .glass-addr-email {
+  font-weight: 400;
+  opacity: 0.66;
+}
+body.task-mail.action-preview #message-header .header-summary .text-nowrap,
+body.task-mail.action-show #message-header .header-summary .text-nowrap {
+  opacity: 0.68;
+  font-size: 0.85rem;
+}
+body.task-mail.action-preview #message-header .header-headers,
+body.task-mail.action-show #message-header .header-headers {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 0.35rem;
+}
+body.task-mail.action-preview #message-header .header-headers .header-title,
+body.task-mail.action-show #message-header .header-headers .header-title {
+  opacity: 0.66;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.15rem 1rem 0.15rem 0;
+}
+body.task-mail.action-preview #message-header .header-headers .header-value,
+body.task-mail.action-show #message-header .header-headers .header-value {
+  padding: 0.15rem 0;
+}
+body.task-mail.action-preview #message-header .header-links,
+body.task-mail.action-show #message-header .header-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+body.task-mail.action-preview #message-header .header-links a,
+body.task-mail.action-show #message-header .header-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  margin: 0;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+body.task-mail.action-preview #message-header .header-links a:before,
+body.task-mail.action-show #message-header .header-links a:before {
+  float: none;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  line-height: 1;
+  font-size: 0.92em;
+  opacity: 0.86;
+}
+body.task-mail.action-preview #message-header .header-links a.glass-mail-toggle,
+body.task-mail.action-show #message-header .header-links a.glass-mail-toggle {
+  margin-left: auto;
+}
+body.task-mail.action-preview #message-header .header-links a.glass-mail-toggle:before,
+body.task-mail.action-show #message-header .header-links a.glass-mail-toggle:before {
+  font-family: 'Icons';
+  font-style: normal;
+  font-weight: 900;
+  content: "\f185";
+}
+body.task-mail.action-preview #message-header .header-links a.glass-mail-toggle.is-paper:before,
+body.task-mail.action-show #message-header .header-links a.glass-mail-toggle.is-paper:before {
+  content: "\f186";
+}
+body.task-mail.action-preview #message-content .attachmentslist:not(:empty),
+body.task-mail.action-show #message-content .attachmentslist:not(:empty) {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li,
+body.task-mail.action-show #message-content .attachmentslist:not(:empty) li {
+  border-radius: 10px;
+  padding: 0.2rem 0.7rem;
+  line-height: 1.9rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li:before,
+body.task-mail.action-show #message-content .attachmentslist:not(:empty) li:before {
+  line-height: 1.9rem;
+  height: 1.9rem;
+  margin-right: 0.4rem;
+  opacity: 0.82;
+}
+body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li a,
+body.task-mail.action-show #message-content .attachmentslist:not(:empty) li a {
+  line-height: 1.9rem;
+  height: 1.9rem;
+}
+body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li .attachment-size,
+body.task-mail.action-show #message-content .attachmentslist:not(:empty) li .attachment-size {
+  opacity: 0.62;
+  margin-left: 0.35rem;
+  font-size: 0.86em;
+}
+body.task-mail.action-preview #message-objects .ui.alert,
+body.task-mail.action-show #message-objects .ui.alert {
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+body.task-mail.action-preview #message-objects .ui.alert .btn,
+body.task-mail.action-show #message-objects .ui.alert .btn {
+  border-radius: 8px;
+}
+body.task-mail.action-preview .message-partheaders,
+body.task-mail.action-show .message-partheaders {
+  border-radius: 12px 12px 0 0;
+  padding: 0.65rem 1rem;
+  margin: 1rem 0 0;
+}
+body.task-mail.action-preview .message-partheaders + .message-part,
+body.task-mail.action-show .message-partheaders + .message-part,
+body.task-mail.action-preview .message-partheaders + .message-htmlpart,
+body.task-mail.action-show .message-partheaders + .message-htmlpart {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin-top: 0;
+}
+body.task-mail.action-preview .message-htmlpart,
+body.task-mail.action-show .message-htmlpart,
+body.task-mail.action-preview .message-part,
+body.task-mail.action-show .message-part {
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-top: 0;
+  box-sizing: border-box;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+body.task-mail.action-preview .message-htmlpart:not(:first-child),
+body.task-mail.action-show .message-htmlpart:not(:first-child),
+body.task-mail.action-preview .message-part:not(:first-child),
+body.task-mail.action-show .message-part:not(:first-child) {
+  margin-top: 1rem;
+  border-top: 0;
+}
+body.task-mail.action-preview .message-htmlpart:last-child,
+body.task-mail.action-show .message-htmlpart:last-child,
+body.task-mail.action-preview .message-part:last-child,
+body.task-mail.action-show .message-part:last-child {
+  margin-bottom: 0;
+}
+body.task-mail.action-preview .message-htmlpart,
+body.task-mail.action-show .message-htmlpart {
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #22262a;
+}
+body.task-mail.action-preview .message-htmlpart.glass-fullbleed,
+body.task-mail.action-show .message-htmlpart.glass-fullbleed {
+  padding: 0;
+}
+body.task-mail.action-preview .message-htmlpart .rcmBody,
+body.task-mail.action-show .message-htmlpart .rcmBody {
+  overflow-x: auto;
+  overflow-y: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+body.task-mail.action-preview .message-htmlpart .rcmBody img,
+body.task-mail.action-show .message-htmlpart .rcmBody img {
+  max-width: 100%;
+}
+body.task-mail.action-preview .message-htmlpart .rcmBody > p:first-child,
+body.task-mail.action-show .message-htmlpart .rcmBody > p:first-child,
+body.task-mail.action-preview .message-htmlpart .rcmBody > div:only-child > p:first-child,
+body.task-mail.action-show .message-htmlpart .rcmBody > div:only-child > p:first-child {
+  margin-top: 0;
+}
+body.task-mail.action-preview .message-htmlpart .rcmBody > p:last-child,
+body.task-mail.action-show .message-htmlpart .rcmBody > p:last-child,
+body.task-mail.action-preview .message-htmlpart .rcmBody > div:only-child > p:last-child,
+body.task-mail.action-show .message-htmlpart .rcmBody > div:only-child > p:last-child {
+  margin-bottom: 0;
+}
+body.task-mail.action-preview .message-part,
+body.task-mail.action-show .message-part {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+body.task-mail.action-preview .message-part div.pre,
+body.task-mail.action-show .message-part div.pre {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+body.task-mail.action-preview .message-part blockquote,
+body.task-mail.action-show .message-part blockquote {
+  border-right: 0 !important;
+  border-left-width: 3px;
+  border-radius: 0 10px 10px 0;
+  padding: 0.65rem 1rem;
+  margin: 0.75rem 0;
+}
+body.task-mail.action-preview p.image-attachment,
+body.task-mail.action-show p.image-attachment,
+body.task-mail.action-preview fieldset.image-attachment,
+body.task-mail.action-show fieldset.image-attachment {
+  border-radius: 12px;
+}
+@media screen and (max-width: 768px) {
+  body.task-mail.action-preview #layout-content > .content.frame-content,
+  body.task-mail.action-show #layout-content > .content.frame-content {
+    padding: 1rem 1rem 1.75rem;
+  }
+  body.task-mail.action-preview #message-header,
+  body.task-mail.action-show #message-header {
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+  }
+  body.task-mail.action-preview #message-header > .subject,
+  body.task-mail.action-show #message-header > .subject {
+    font-size: 1.18rem;
+  }
+  body.task-mail.action-preview #message-header .header-links a.glass-mail-toggle,
+  body.task-mail.action-show #message-header .header-links a.glass-mail-toggle {
+    margin-left: 0;
+  }
+  body.task-mail.action-preview .message-htmlpart,
+  body.task-mail.action-show .message-htmlpart,
+  body.task-mail.action-preview .message-part,
+  body.task-mail.action-show .message-part {
+    padding: 1.25rem 1.35rem;
+    border-radius: 14px;
+  }
+}
+@media screen and (max-width: 480px) {
+  body.task-mail.action-preview #layout-content > .content.frame-content,
+  body.task-mail.action-show #layout-content > .content.frame-content {
+    padding: 0.75rem 0.75rem 1.5rem;
+  }
+  body.task-mail.action-preview .message-htmlpart,
+  body.task-mail.action-show .message-htmlpart,
+  body.task-mail.action-preview .message-part,
+  body.task-mail.action-show .message-part {
+    padding: 1rem 1.1rem;
+  }
+}
+html.dark-mode body.task-mail.action-preview #message-header,
+html.dark-mode body.task-mail.action-show #message-header {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+html.dark-mode body.task-mail.action-preview #message-header > .subject,
+html.dark-mode body.task-mail.action-show #message-header > .subject {
+  color: #f4f7f6;
+}
+html.dark-mode body.task-mail.action-preview #message-header > .subject a.extwin,
+html.dark-mode body.task-mail.action-show #message-header > .subject a.extwin {
+  color: rgba(255, 255, 255, 0.72);
+}
+html.dark-mode body.task-mail.action-preview #message-header > .subject a.extwin:hover,
+html.dark-mode body.task-mail.action-show #message-header > .subject a.extwin:hover,
+html.dark-mode body.task-mail.action-preview #message-header > .subject a.extwin:focus,
+html.dark-mode body.task-mail.action-show #message-header > .subject a.extwin:focus {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+html.dark-mode body.task-mail.action-preview #message-header > .header img.contactphoto,
+html.dark-mode body.task-mail.action-show #message-header > .header img.contactphoto {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+html.dark-mode body.task-mail.action-preview #message-header .header-summary,
+html.dark-mode body.task-mail.action-show #message-header .header-summary {
+  color: rgba(255, 255, 255, 0.74);
+}
+html.dark-mode body.task-mail.action-preview #message-header .header-summary a.rcmContactAddress,
+html.dark-mode body.task-mail.action-show #message-header .header-summary a.rcmContactAddress {
+  color: #f4f7f6;
+}
+html.dark-mode body.task-mail.action-preview #message-header .header-summary a.rcmContactAddress:hover,
+html.dark-mode body.task-mail.action-show #message-header .header-summary a.rcmContactAddress:hover {
+  color: hsl(from var(--g-accent) h calc(s * 1.45) 74%);
+}
+html.dark-mode body.task-mail.action-preview #message-header .header-links a,
+html.dark-mode body.task-mail.action-show #message-header .header-links a {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.82);
+}
+html.dark-mode body.task-mail.action-preview #message-header .header-links a:hover,
+html.dark-mode body.task-mail.action-show #message-header .header-links a:hover,
+html.dark-mode body.task-mail.action-preview #message-header .header-links a:focus,
+html.dark-mode body.task-mail.action-show #message-header .header-links a:focus {
+  background: color-mix(in srgb, var(--g-accent) 28%, rgba(255, 255, 255, .08));
+  border-color: color-mix(in srgb, var(--g-accent) 58%, rgba(255, 255, 255, .2));
+  color: #ffffff;
+}
+html.dark-mode body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li,
+html.dark-mode body.task-mail.action-show #message-content .attachmentslist:not(:empty) li {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+}
+html.dark-mode body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li a.filename,
+html.dark-mode body.task-mail.action-show #message-content .attachmentslist:not(:empty) li a.filename,
+html.dark-mode body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li a.filename .attachment-name,
+html.dark-mode body.task-mail.action-show #message-content .attachmentslist:not(:empty) li a.filename .attachment-name,
+html.dark-mode body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li a.filename .attachment-size,
+html.dark-mode body.task-mail.action-show #message-content .attachmentslist:not(:empty) li a.filename .attachment-size {
+  color: #eef3f1;
+}
+html.dark-mode body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li:hover,
+html.dark-mode body.task-mail.action-show #message-content .attachmentslist:not(:empty) li:hover {
+  background: color-mix(in srgb, var(--g-accent) 26%, var(--g-bg2));
+  border-color: color-mix(in srgb, var(--g-accent) 55%, rgba(255, 255, 255, .18));
+}
+html.dark-mode body.task-mail.action-preview #message-objects .ui.alert,
+html.dark-mode body.task-mail.action-show #message-objects .ui.alert {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+html.dark-mode body.task-mail.action-preview .message-partheaders,
+html.dark-mode body.task-mail.action-show .message-partheaders {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+html.dark-mode body.task-mail.action-preview .message-htmlpart,
+html.dark-mode body.task-mail.action-show .message-htmlpart {
+  background-color: #ffffff;
+  color: #22262a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+}
+html.dark-mode body.task-mail.action-preview .message-part,
+html.dark-mode body.task-mail.action-show .message-part {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .28) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #eef3f1;
+}
+html.dark-mode body.task-mail.action-preview .message-part blockquote,
+html.dark-mode body.task-mail.action-show .message-part blockquote {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring),
+html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .28) * 100%), transparent) !important;
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  color: #eef3f1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) .rcmBody,
+html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) .rcmBody {
+  color: #eef3f1;
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) a:not([style*="background"]),
+html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) a:not([style*="background"]) {
+  color: hsl(from var(--g-accent) h calc(s * 1.45) 74%);
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) hr,
+html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) blockquote,
+html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) blockquote {
+  background-color: rgba(255, 255, 255, 0.045) !important;
+  border-right: 0 !important;
+  border-left: 3px solid color-mix(in srgb, var(--g-accent) 70%, white) !important;
+  border-radius: 0 10px 10px 0;
+  padding: 0.6rem 0.95rem;
+  color: rgba(238, 243, 241, 0.82);
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart.glass-native-dark,
+html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart.glass-native-dark {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart.glass-measuring,
+html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart.glass-measuring {
+  background-color: #ffffff !important;
+  color: #2c363a !important;
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header,
+html:not(.dark-mode) body.task-mail.action-show #message-header {
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header > .subject,
+html:not(.dark-mode) body.task-mail.action-show #message-header > .subject {
+  color: #1d2125;
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header > .subject a.extwin,
+html:not(.dark-mode) body.task-mail.action-show #message-header > .subject a.extwin {
+  color: #4f565e;
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header > .subject a.extwin:hover,
+html:not(.dark-mode) body.task-mail.action-show #message-header > .subject a.extwin:hover,
+html:not(.dark-mode) body.task-mail.action-preview #message-header > .subject a.extwin:focus,
+html:not(.dark-mode) body.task-mail.action-show #message-header > .subject a.extwin:focus {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--g-accent);
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header > .header img.contactphoto,
+html:not(.dark-mode) body.task-mail.action-show #message-header > .header img.contactphoto {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header .header-summary,
+html:not(.dark-mode) body.task-mail.action-show #message-header .header-summary {
+  color: #4f565e;
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header .header-summary a.rcmContactAddress,
+html:not(.dark-mode) body.task-mail.action-show #message-header .header-summary a.rcmContactAddress {
+  color: #1d2125;
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header .header-summary a.rcmContactAddress:hover,
+html:not(.dark-mode) body.task-mail.action-show #message-header .header-summary a.rcmContactAddress:hover {
+  color: var(--g-accent);
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header .header-links a,
+html:not(.dark-mode) body.task-mail.action-show #message-header .header-links a {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #3a4046;
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-header .header-links a:hover,
+html:not(.dark-mode) body.task-mail.action-show #message-header .header-links a:hover,
+html:not(.dark-mode) body.task-mail.action-preview #message-header .header-links a:focus,
+html:not(.dark-mode) body.task-mail.action-show #message-header .header-links a:focus {
+  background: color-mix(in srgb, var(--g-accent) 12%, white);
+  border-color: color-mix(in srgb, var(--g-accent) 36%, transparent);
+  color: var(--g-accent);
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li,
+html:not(.dark-mode) body.task-mail.action-show #message-content .attachmentslist:not(:empty) li {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-content .attachmentslist:not(:empty) li:hover,
+html:not(.dark-mode) body.task-mail.action-show #message-content .attachmentslist:not(:empty) li:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: color-mix(in srgb, var(--g-accent) 40%, transparent);
+}
+html:not(.dark-mode) body.task-mail.action-preview #message-objects .ui.alert,
+html:not(.dark-mode) body.task-mail.action-show #message-objects .ui.alert {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+html:not(.dark-mode) body.task-mail.action-preview .message-htmlpart,
+html:not(.dark-mode) body.task-mail.action-show .message-htmlpart,
+html:not(.dark-mode) body.task-mail.action-preview .message-part,
+html:not(.dark-mode) body.task-mail.action-show .message-part {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+html:not(.dark-mode) body.task-mail.action-preview .message-part blockquote,
+html:not(.dark-mode) body.task-mail.action-show .message-part blockquote {
+  background-color: rgba(0, 0, 0, 0.03);
 }

@@ -12,9 +12,10 @@ Roundcube project.
 Features
 --------
 
-- Frosted-glass panels, menus, dialogs and login card (`backdrop-filter`)
-- Colour settings in *Settings → Preferences → Colours (Glass)*: accent, three background
-  colours, panel opacity, blur, five presets. Live preview, saved per browser
+- Frosted-glass panels, menus, dialogs, login card and message reading view (`backdrop-filter`)
+- Elevated open-mail cards with monogram avatar fallback, pill action links, glass attachment chips and adaptive dark-mode HTML email rendering (with a one-click *Original / Dark* toggle per message)
+- Colour and mail-view settings in *Settings → Preferences → Colours (Glass)*: accent, three background
+  colours, panel opacity, blur, HTML mail rendering (*Dark Glass* / *Paper*), five presets. Live preview, saved per browser
   (`localStorage`) with the *Save* button
 - Works in light and dark mode
 - English and German interface for the colour panel

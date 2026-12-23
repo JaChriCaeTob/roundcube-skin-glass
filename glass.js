@@ -1,21 +1,30 @@
 /**
- * Glass skin: runtime colour settings.
+ * Glass skin: runtime colour settings & open-mail view enhancements.
  * - Applies saved colours (localStorage) to every Roundcube document via CSS variables.
+ * - Enhances open emails: monogram avatar fallback, sender hierarchy, adaptive dark glass
+ *   HTML mail rendering with a 1-click switch to the original light paper card.
  * - Adds a "Colours (Glass)" section to Settings > Preferences.
  */
 (function () {
     'use strict';
 
     var KEY = 'glass-colors';
-    var DEFAULTS = { accent: '#5b46b8', bg1: '#232b66', bg2: '#14132b', bg3: '#2d2563', alpha: 38, blur: 16 };
+    var DEFAULTS = {
+        accent: '#5b46b8',
+        bg1: '#232b66',
+        bg2: '#14132b',
+        bg3: '#2d2563',
+        alpha: 38,
+        blur: 16,
+        mailTheme: 'dark'
+    };
     var PRESETS = {
-        'Violet': { accent: '#5b46b8', bg1: '#232b66', bg2: '#14132b', bg3: '#2d2563' },
-        'Ocean':   { accent: '#1f8fbf', bg1: '#12324d', bg2: '#0a1a2b', bg3: '#0f4a5c' },
-        'Rose':    { accent: '#c2467f', bg1: '#4a1d44', bg2: '#1f0f26', bg3: '#5c2347' },
-        'Forest':  { accent: '#2f9e6b', bg1: '#13402f', bg2: '#0b1f1a', bg3: '#1d4a36' },
+        'Violet':   { accent: '#5b46b8', bg1: '#232b66', bg2: '#14132b', bg3: '#2d2563' },
+        'Ocean':    { accent: '#1f8fbf', bg1: '#12324d', bg2: '#0a1a2b', bg3: '#0f4a5c' },
+        'Rose':     { accent: '#c2467f', bg1: '#4a1d44', bg2: '#1f0f26', bg3: '#5c2347' },
+        'Forest':   { accent: '#2f9e6b', bg1: '#13402f', bg2: '#0b1f1a', bg3: '#1d4a36' },
         'Graphite': { accent: '#7a8699', bg1: '#2b2f3a', bg2: '#15171d', bg3: '#3a3f4d' }
     };
-
 
     var STRINGS = {
         en: {
@@ -27,30 +36,44 @@
             bg3: 'Background 3 (glow)',
             alpha: 'Panel opacity',
             blur: 'Glass blur',
+            mailTheme: 'HTML mail (dark mode)',
+            mailDark: 'Dark Glass',
+            mailPaper: 'Paper (Light)',
+            toggleToPaper: 'Original',
+            toggleToPaperTitle: 'View email with original light background',
+            toggleToDark: 'Dark',
+            toggleToDarkTitle: 'View email in dark glass mode',
             save: 'Save',
             discard: 'Discard',
             defaults: 'Default',
             unsaved: 'Not saved',
-            saved: 'Saved ✓',
+            saved: 'Saved \u2713',
             restored: 'Saved colours restored',
             Violet: 'Violet', Ocean: 'Ocean', Rose: 'Rose', Forest: 'Forest', Graphite: 'Graphite'
         },
         de: {
             title: 'Farben (Glass)',
-            intro: 'Änderungen werden sofort als Vorschau angezeigt. Mit „Speichern“ werden sie in diesem Browser gespeichert.',
+            intro: '\u00c4nderungen werden sofort als Vorschau angezeigt. Mit \u201eSpeichern\u201c werden sie in diesem Browser gespeichert.',
             accent: 'Akzentfarbe',
             bg1: 'Hintergrund 1 (Paneele)',
             bg2: 'Hintergrund 2 (dunkel)',
             bg3: 'Hintergrund 3 (Glanz)',
             alpha: 'Deckkraft der Paneele',
-            blur: 'Unschärfe (Glas)',
+            blur: 'Unsch\u00e4rfe (Glas)',
+            mailTheme: 'HTML-Mails (Dunkelmodus)',
+            mailDark: 'Dunkel (Glas)',
+            mailPaper: 'Papier (Hell)',
+            toggleToPaper: 'Original',
+            toggleToPaperTitle: 'E-Mail mit hellem Original-Hintergrund anzeigen',
+            toggleToDark: 'Dunkel',
+            toggleToDarkTitle: 'E-Mail im dunklen Glas-Design anzeigen',
             save: 'Speichern',
             discard: 'Verwerfen',
             defaults: 'Standard',
             unsaved: 'Nicht gespeichert',
-            saved: 'Gespeichert ✓',
+            saved: 'Gespeichert \u2713',
             restored: 'Gespeicherte Farben wiederhergestellt',
-            Violet: 'Violett', Ocean: 'Ozean', Rose: 'Rosé', Forest: 'Wald', Graphite: 'Graphit'
+            Violet: 'Violett', Ocean: 'Ozean', Rose: 'Ros\u00e9', Forest: 'Wald', Graphite: 'Graphit'
         }
     };
 
@@ -67,11 +90,31 @@
     function load() {
         var c = extend({}, DEFAULTS);
         try { extend(c, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
+        if (c.mailTheme !== 'dark' && c.mailTheme !== 'paper') { c.mailTheme = DEFAULTS.mailTheme; }
         return c;
     }
 
     function save(c) {
         try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { }
+    }
+
+    var mailOverride = null; // per-message toggle ('dark' | 'paper' | null)
+
+    function applyMailMode(doc, mode) {
+        var root = doc.documentElement;
+        if (mode === 'dark') {
+            root.classList.add('glass-mail-dark');
+        } else {
+            root.classList.remove('glass-mail-dark');
+        }
+        var btn = doc.querySelector('#message-header .header-links a.glass-mail-toggle');
+        if (btn) {
+            var isDark = mode === 'dark';
+            btn.classList.toggle('is-paper', !isDark);
+            btn.textContent = isDark ? t('toggleToPaper') : t('toggleToDark');
+            btn.title = isDark ? t('toggleToPaperTitle') : t('toggleToDarkTitle');
+            btn.setAttribute('aria-pressed', isDark ? 'false' : 'true');
+        }
     }
 
     function apply(doc, c) {
@@ -82,13 +125,384 @@
         s.setProperty('--g-bg3', c.bg3);
         s.setProperty('--g-alpha', (c.alpha / 100).toString());
         s.setProperty('--g-blur', c.blur + 'px');
+        var mode = (doc === document && mailOverride) ? mailOverride : c.mailTheme;
+        applyMailMode(doc, mode);
     }
 
-    // Apply immediately and keep other frames/tabs in sync
+    // Apply immediately (before first paint) and keep other frames/tabs in sync
     apply(document, load());
     window.addEventListener('storage', function (e) {
-        if (e.key === KEY) { apply(document, load()); }
+        if (e.key === KEY) {
+            mailOverride = null;
+            apply(document, load());
+        }
     });
+
+    /* ---------- Open-mail enhancements (runs in both preview iframe and standalone view) ---------- */
+
+    function parseColor(str) {
+        if (!str || str === 'transparent') { return { r: 0, g: 0, b: 0, a: 0 }; }
+        var m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,\/]\s*([\d.]+))?\s*\)/i);
+        if (!m) { return null; }
+        return {
+            r: parseFloat(m[1]),
+            g: parseFloat(m[2]),
+            b: parseFloat(m[3]),
+            a: m[4] === undefined ? 1 : parseFloat(m[4])
+        };
+    }
+
+    function luminance(c) {
+        function lin(v) {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        }
+        return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+    }
+
+    function rgbToHsl(c) {
+        var r = c.r / 255, g = c.g / 255, b = c.b / 255;
+        var max = Math.max(r, g, b), min = Math.min(r, g, b);
+        var d = max - min;
+        var l = (max + min) / 2;
+        var h = 0, s = 0;
+        if (d > 0) {
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            if (max === r) { h = ((g - b) / d + (g < b ? 6 : 0)) / 6; }
+            else if (max === g) { h = ((b - r) / d + 2) / 6; }
+            else { h = ((r - g) / d + 4) / 6; }
+        }
+        return { h: Math.round(h * 360), s: s, l: l, chroma: d };
+    }
+
+    function getInitials(rawName, rawEmail) {
+        var name = (rawName || '').replace(/<[^>]*>/g, '').replace(/["'()\[\]]/g, '').trim();
+        var skip = /^(dr|prof|mr|mrs|ms|herr|frau|dipl|ing)\.?$/i;
+        var words = name.split(/[\s,._\-]+/).filter(function (w) {
+            return w.length > 0 && !skip.test(w) && /[A-Za-z\u00C0-\u024F0-9]/.test(w);
+        });
+        if (words.length >= 2) {
+            return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+        }
+        if (words.length === 1) {
+            return words[0].charAt(0).toUpperCase();
+        }
+        var local = (rawEmail || '').split('@')[0] || '';
+        var parts = local.split(/[._\-]+/).filter(Boolean);
+        if (parts.length >= 2) {
+            return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+        }
+        return (local.charAt(0) || '?').toUpperCase();
+    }
+
+    function enhanceHeader() {
+        var header = document.getElementById('message-header');
+        if (!header) { return; }
+
+        // Split "<email@domain>" softly inside the sender link while keeping textContent intact
+        var summaryAddr = header.querySelector('.header-summary a.rcmContactAddress');
+        if (summaryAddr && !summaryAddr.querySelector('.glass-addr-email')) {
+            var full = summaryAddr.textContent || '';
+            var match = full.match(/^(.+?)\s*(<[^<>]+>)\s*$/);
+            if (match) {
+                summaryAddr.textContent = '';
+                summaryAddr.appendChild(document.createTextNode(match[1] + ' '));
+                var emailSpan = document.createElement('span');
+                emailSpan.className = 'glass-addr-email';
+                emailSpan.textContent = match[2];
+                summaryAddr.appendChild(emailSpan);
+            }
+        }
+
+        // Replace Roundcube's generic placeholder silhouette with a clean monogram badge
+        var img = header.querySelector('.header img.contactphoto');
+        if (!img) { return; }
+
+        var addrEl = header.querySelector('.header-summary a.rcmContactAddress') ||
+            header.querySelector('.header-headers a.rcmContactAddress');
+        var senderText = addrEl ? (addrEl.textContent || '') : '';
+        var senderMail = addrEl ? (addrEl.getAttribute('title') || (addrEl.getAttribute('href') || '').replace(/^mailto:/i, '')) : '';
+        var initials = getInitials(senderText, senderMail);
+
+        function isPlaceholder(el) {
+            var src = el.getAttribute('src') || el.src || '';
+            return !src || src.indexOf('contactpic.svg') !== -1 || src.indexOf('data:image/gif') === 0;
+        }
+
+        function showMonogram() {
+            if (header.querySelector('.glass-avatar')) { return; }
+            var badge = document.createElement('span');
+            badge.className = 'glass-avatar';
+            badge.setAttribute('aria-hidden', 'true');
+            badge.textContent = initials;
+            img.classList.add('glass-avatar-hidden');
+            img.parentNode.insertBefore(badge, img);
+        }
+
+        if (isPlaceholder(img)) {
+            showMonogram();
+        } else {
+            img.addEventListener('error', function () {
+                setTimeout(showMonogram, 0);
+            });
+            img.addEventListener('load', function () {
+                if (isPlaceholder(img) || img.naturalWidth === 0) { showMonogram(); }
+            });
+            if (img.complete && (isPlaceholder(img) || img.naturalWidth === 0)) {
+                showMonogram();
+            }
+        }
+    }
+
+    function detectFullBleed(part, rcmBody) {
+        var children = [];
+        for (var i = 0; i < rcmBody.children.length; i++) {
+            var ch = rcmBody.children[i];
+            if (!/^(STYLE|SCRIPT|META|LINK|TITLE)$/i.test(ch.tagName)) { children.push(ch); }
+        }
+        var probe = children.length === 1 ? children[0] : rcmBody;
+        var cs = getComputedStyle(probe);
+        var bg = parseColor(cs.backgroundColor);
+        var hasBg = (bg && bg.a > 0.2) || (cs.backgroundImage && cs.backgroundImage !== 'none');
+        // Ignore non-rendered padding on collapsed tables (Bootstrap sets border-collapse: collapse)
+        var padLeft = probe.tagName === 'TABLE' ? 0 : (parseFloat(cs.paddingLeft) || 0);
+        var padTop = probe.tagName === 'TABLE' ? 0 : (parseFloat(cs.paddingTop) || 0);
+
+        // Check nested first cell if single layout wrapper table
+        if (probe.tagName === 'TABLE') {
+            var td = probe.querySelector('td');
+            if (td) {
+                var tdCs = getComputedStyle(td);
+                padLeft = parseFloat(tdCs.paddingLeft) || 0;
+                padTop = parseFloat(tdCs.paddingTop) || 0;
+                if (!hasBg) {
+                    var tdBg = parseColor(tdCs.backgroundColor);
+                    hasBg = (tdBg && tdBg.a > 0.2) || (tdCs.backgroundImage && tdCs.backgroundImage !== 'none');
+                }
+            }
+        }
+
+        // Full-bleed newsletters carry their own visible canvas background and generous internal padding
+        var isWhiteBg = bg && bg.a > 0.2 && luminance(bg) > 0.96 && rgbToHsl(bg).chroma < 0.04;
+        if (hasBg && !isWhiteBg && padLeft >= 16 && padTop >= 16) {
+            part.classList.add('glass-fullbleed');
+        }
+    }
+
+    function buildDarkRules(parts) {
+        var rules = [];
+        var idSeq = 0;
+        var maxNodes = 2500;
+        var visited = 0;
+        var adaptedAny = false;
+
+        parts.forEach(function (part) {
+            var rcmBody = part.querySelector('.rcmBody') || part;
+
+            // Check if the email is already natively dark (e.g. Discord, Apple, Steam dark mails)
+            var firstEl = null;
+            for (var i = 0; i < rcmBody.children.length; i++) {
+                if (!/^(STYLE|SCRIPT|META|LINK|TITLE)$/i.test(rcmBody.children[i].tagName)) {
+                    firstEl = rcmBody.children[i];
+                    break;
+                }
+            }
+            var rootCs = getComputedStyle(rcmBody);
+            var rootBg = parseColor(rootCs.backgroundColor);
+            var firstBg = firstEl ? parseColor(getComputedStyle(firstEl).backgroundColor) : null;
+            var effectiveRootBg = (rootBg && rootBg.a > 0.4) ? rootBg : (firstBg && firstBg.a > 0.4 ? firstBg : null);
+            if (effectiveRootBg && luminance(effectiveRootBg) < 0.25) {
+                part.classList.add('glass-native-dark');
+                part.classList.add('glass-fullbleed');
+                return;
+            }
+
+            adaptedAny = true;
+
+            function walk(el, parentState, depth, surfaceDepth) {
+                if (visited >= maxNodes) { return; }
+                if (!el || el.nodeType !== 1) { return; }
+                var tag = el.tagName.toUpperCase();
+                if (tag === 'STYLE' || tag === 'SCRIPT' || tag === 'SVG' || tag === 'IMG' || tag === 'VIDEO' || tag === 'PICTURE') {
+                    return;
+                }
+                visited++;
+
+                var cs = getComputedStyle(el);
+                var decls = [];
+                var state = parentState;
+                var nextSurfaceDepth = surfaceDepth;
+
+                // 1. Background handling
+                var hasBgImg = cs.backgroundImage && cs.backgroundImage !== 'none';
+                if (hasBgImg) {
+                    state = 'preserved';
+                } else {
+                    var bg = parseColor(cs.backgroundColor);
+                    if (bg && bg.a > 0.08) {
+                        var bgLum = luminance(bg);
+                        var bgHsl = rgbToHsl(bg);
+        // Detect pastel/tinted light callouts cleanly even when chroma is modest (e.g. #e8f4fd)
+        var isPastelTint = (bgHsl.chroma > 0.045 && bgHsl.s > 0.28);
+        if (bgLum > 0.70) {
+            if (isPastelTint) {
+                var sat = Math.round(Math.min(bgHsl.s * 100, 62));
+                decls.push('background-color:hsla(' + bgHsl.h + ',' + sat + '%,24%,0.42) !important');
+                nextSurfaceDepth = surfaceDepth + 1;
+            } else if (bgLum > 0.93) {
+                if (surfaceDepth === 0) {
+                    decls.push('background-color:transparent !important');
+                } else {
+                    decls.push('background-color:rgba(255,255,255,0.045) !important');
+                    nextSurfaceDepth = surfaceDepth + 1;
+                }
+            } else {
+                decls.push('background-color:rgba(255,255,255,0.065) !important');
+                nextSurfaceDepth = surfaceDepth + 1;
+            }
+            state = 'dark-card';
+        } else {
+            // Author's intentional dark or saturated color background (buttons, headers, badges)
+            state = 'preserved';
+            // Give very dark CTA buttons crisp separation on the dark glass surface
+            if (parentState === 'dark-card' && bgLum < 0.08 && (tag === 'A' || tag === 'BUTTON' || (tag === 'TD' && el.querySelector('a')))) {
+                if (tag === 'A' || tag === 'BUTTON') {
+                    decls.push('background-color:color-mix(in srgb, var(--g-accent) 52%, rgb(' + Math.round(bg.r) + ',' + Math.round(bg.g) + ',' + Math.round(bg.b) + ')) !important');
+                    decls.push('box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 1px rgba(255,255,255,0.16), 0 6px 16px rgba(0,0,0,0.28) !important');
+                } else {
+                    decls.push('box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18) !important');
+                }
+            }
+        }
+                    }
+                }
+
+                // 2. Foreground text color (only on adapted dark-card surfaces)
+                if (state === 'dark-card') {
+                    var fg = parseColor(cs.color);
+                    if (fg && fg.a > 0.1) {
+                        var fgLum = luminance(fg);
+                        var fgHsl = rgbToHsl(fg);
+                        if (fgLum < 0.50) {
+                            if (tag === 'A') {
+                                if (fgHsl.chroma < 0.16) {
+                                    decls.push('color:hsl(from var(--g-accent) h calc(s * 1.45) 74%) !important');
+                                } else {
+                                    var linkL = (fgHsl.h >= 205 && fgHsl.h <= 265) ? 76 : 72;
+                                    decls.push('color:hsl(' + fgHsl.h + ',' + Math.round(Math.min(fgHsl.s * 100, 86)) + '%,' + linkL + '%) !important');
+                                }
+                            } else if (fgHsl.chroma < 0.18) {
+                                // Neutral black/navy/charcoal/grey hierarchy
+                                if (fgLum < 0.06) {
+                                    decls.push('color:#eef3f1 !important');
+                                } else if (fgLum < 0.18) {
+                                    decls.push('color:#c5d0cc !important');
+                                } else {
+                                    decls.push('color:#96a6a0 !important');
+                                }
+                            } else {
+                                // Preserve intentional semantic hue (brand blue, green, red, etc.) with high dark-mode readability
+                                var txtL = (fgHsl.h >= 205 && fgHsl.h <= 265) ? 76 : 72;
+                                decls.push('color:hsl(' + fgHsl.h + ',' + Math.round(Math.min(fgHsl.s * 100, 82)) + '%,' + txtL + '%) !important');
+                            }
+                        }
+                    }
+
+                    // 3. Soften harsh light/dark neutral borders on tables and dividers
+                    var sides = ['Top', 'Right', 'Bottom', 'Left'];
+                    for (var s = 0; s < sides.length; s++) {
+                        var side = sides[s];
+                        var bw = parseFloat(cs['border' + side + 'Width']) || 0;
+                        var bs = cs['border' + side + 'Style'];
+                        if (bw > 0 && bs && bs !== 'none') {
+                            var bc = parseColor(cs['border' + side + 'Color']);
+                            if (bc && bc.a > 0.1) {
+                                var bcHsl = rgbToHsl(bc);
+                                var bcLum = luminance(bc);
+                                if (bcHsl.chroma < 0.16 && (bcLum > 0.55 || bcLum < 0.15)) {
+                                    decls.push('border-' + side.toLowerCase() + '-color:rgba(255,255,255,0.13) !important');
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (decls.length > 0) {
+                    var gid = String(++idSeq);
+                    el.setAttribute('data-gm', gid);
+                    rules.push('html.dark-mode.glass-mail-dark .message-htmlpart [data-gm="' + gid + '"]{' + decls.join(';') + '}');
+                }
+
+                for (var cIdx = 0; cIdx < el.children.length; cIdx++) {
+                    walk(el.children[cIdx], state, depth + 1, nextSurfaceDepth);
+                }
+            }
+
+            walk(rcmBody, 'dark-card', 0, 0);
+        });
+
+        if (rules.length > 0) {
+            var styleEl = document.getElementById('glass-mail-dark-style');
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = 'glass-mail-dark-style';
+                document.head.appendChild(styleEl);
+            }
+            styleEl.textContent = rules.join('\n');
+        }
+        return adaptedAny;
+    }
+
+    function enhanceHtmlParts() {
+        var parts = Array.prototype.slice.call(document.querySelectorAll('#messagebody .message-htmlpart'));
+        if (!parts.length) { return; }
+
+        // Measure in original light rendering first (synchronously, zero visible flicker)
+        var wasDark = document.documentElement.classList.contains('glass-mail-dark');
+        document.documentElement.classList.remove('glass-mail-dark');
+        parts.forEach(function (p) { p.classList.add('glass-measuring'); });
+
+        parts.forEach(function (p) {
+            detectFullBleed(p, p.querySelector('.rcmBody') || p);
+        });
+
+        var isDarkUi = document.documentElement.classList.contains('dark-mode');
+        var adaptedAny = isDarkUi ? buildDarkRules(parts) : false;
+
+        parts.forEach(function (p) { p.classList.remove('glass-measuring'); });
+        if (wasDark) { document.documentElement.classList.add('glass-mail-dark'); }
+
+        // Add 1-click "Original / Dark" toggle chip in dark mode for non-native-dark HTML emails
+        if (isDarkUi && adaptedAny) {
+            var links = document.querySelector('#message-header .header-links');
+            if (links && !links.querySelector('a.glass-mail-toggle')) {
+                var btn = document.createElement('a');
+                btn.href = '#glass-mail-theme';
+                btn.className = 'glass-mail-toggle';
+                btn.setAttribute('role', 'button');
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var next = document.documentElement.classList.contains('glass-mail-dark') ? 'paper' : 'dark';
+                    mailOverride = next;
+                    applyMailMode(document, next);
+                });
+                links.appendChild(btn);
+                applyMailMode(document, document.documentElement.classList.contains('glass-mail-dark') ? 'dark' : 'paper');
+            }
+        }
+    }
+
+    function enhanceOpenMail() {
+        if (!document.getElementById('message-header')) { return; }
+        enhanceHeader();
+        enhanceHtmlParts();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', enhanceOpenMail);
+    } else {
+        enhanceOpenMail();
+    }
 
     // The settings integration lives in the top window only
     if (window !== window.top) { return; }
@@ -107,6 +521,7 @@
     function buildPanel(doc) {
         var c = load();
         var inputs = {};
+        var themeButtons = {};
         var body = doc.body;
         body.style.cssText = 'padding:24px;max-width:560px;font-size:14px;';
 
@@ -149,11 +564,47 @@
             return row(label, input, out);
         }
 
+        function syncThemeButtons() {
+            ['dark', 'paper'].forEach(function (val) {
+                var b = themeButtons[val];
+                if (!b) { return; }
+                var active = c.mailTheme === val;
+                b.style.background = active ? 'var(--g-accent)' : 'transparent';
+                b.style.color = active ? '#fff' : 'inherit';
+                b.style.borderColor = active ? 'transparent' : 'rgba(255,255,255,.25)';
+                b.style.fontWeight = active ? 'bold' : 'normal';
+            });
+        }
+
+        function mailThemeRow() {
+            var wrap = el(doc, 'div', { style: 'display:flex;gap:8px;flex-wrap:wrap;' });
+            [
+                { val: 'dark', label: t('mailDark') },
+                { val: 'paper', label: t('mailPaper') }
+            ].forEach(function (opt) {
+                var b = el(doc, 'button', {
+                    type: 'button',
+                    text: opt.label,
+                    style: 'padding:6px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);cursor:pointer;'
+                });
+                b.addEventListener('click', function () {
+                    c.mailTheme = opt.val;
+                    syncThemeButtons();
+                    notify();
+                });
+                themeButtons[opt.val] = b;
+                wrap.appendChild(b);
+            });
+            syncThemeButtons();
+            return row(t('mailTheme'), wrap);
+        }
+
         function sync() {
             Object.keys(inputs).forEach(function (k) {
                 inputs[k].input.value = c[k];
                 inputs[k].code.textContent = c[k] + (inputs[k].unit || '');
             });
+            syncThemeButtons();
         }
 
         body.appendChild(el(doc, 'h2', { text: t('title'), style: 'margin:0 0 6px;font-size:20px;' }));
@@ -174,6 +625,7 @@
         body.appendChild(colorRow('bg3', t('bg3')));
         body.appendChild(rangeRow('alpha', t('alpha'), 10, 90, '%'));
         body.appendChild(rangeRow('blur', t('blur'), 0, 40, 'px'));
+        body.appendChild(mailThemeRow());
 
         var btnStyle = 'padding:8px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.25);cursor:pointer;margin-right:8px;';
         var bar = el(doc, 'div', { style: 'margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;' });

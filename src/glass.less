@@ -1,5 +1,5 @@
-// Glass skin: Elastic 1.6 compiled with a custom palette + glass overrides.
-// Build: see build.md
+// Glass skin: Elastic 1.6/1.7 compiled with a custom palette + glass overrides.
+// Build: see BUILD.md
 @import "styles";
 
 // ---------- Default palette (violet / navy) ----------
@@ -44,6 +44,8 @@
 @glass-blur: ~"blur(var(--g-blur)) saturate(150%)";
 @panel:      ~"color-mix(in srgb, var(--g-bg1) calc(var(--g-alpha) * 100%), transparent)";
 @panel-head: ~"color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .2) * 100%), transparent)";
+@panel-card: ~"color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent)";
+@panel-body: ~"color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .28) * 100%), transparent)";
 @panel-pop:  ~"color-mix(in srgb, var(--g-bg2) 88%, transparent)";
 
 html body {
@@ -77,6 +79,9 @@ html.dark-mode body {
         -webkit-backdrop-filter: @glass-blur;
         backdrop-filter: @glass-blur;
     }
+    #layout > div > .header {
+        border-bottom-color: rgba(255, 255, 255, .08);
+    }
     .popover .popover-content, .popover, .ui-dialog, .modal-content {
         background: @panel-pop !important;
         -webkit-backdrop-filter: @glass-blur;
@@ -96,6 +101,9 @@ html:not(.dark-mode) body {
         background: rgba(255, 255, 255, .6) !important;
         -webkit-backdrop-filter: @glass-blur;
         backdrop-filter: @glass-blur;
+    }
+    #layout > div > .header {
+        border-bottom-color: rgba(0, 0, 0, .07);
     }
 }
 
@@ -161,4 +169,607 @@ html:not(.dark-mode) body table.messagelist tr.unread:not(.selected):not(.delete
 }
 html body table.messagelist tr.unread:not(.deleted) td.subject span.fromto {
     font-weight: 600;
+}
+
+// ---------- Open Mail View (Preview & Standalone Show) ----------
+body.task-mail.action-preview,
+body.task-mail.action-show {
+    #layout-content > .content.frame-content {
+        padding: 1.5rem 2rem 2.5rem;
+        box-sizing: border-box;
+    }
+
+    #message-header,
+    #message-content {
+        max-width: 960px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    // Header glass card
+    #message-header {
+        border-radius: 16px;
+        padding: 1.25rem 1.5rem 1.2rem;
+        margin-bottom: 1rem;
+        transition: border-color .15s ease, box-shadow .15s ease;
+
+        > .subject {
+            position: relative;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: -0.015em;
+            margin: 0 0 .9rem;
+            padding-right: 2.5rem;
+            word-break: break-word;
+
+            a.extwin {
+                position: absolute;
+                top: -.1rem;
+                right: 0;
+                width: 2rem;
+                height: 2rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 9px;
+                opacity: .68;
+                transition: opacity .15s ease, background-color .15s ease, color .15s ease;
+
+                &:before {
+                    float: none;
+                    margin: 0;
+                    width: auto;
+                    height: auto;
+                    font-size: .9rem;
+                    line-height: 1;
+                }
+
+                &:hover, &:focus {
+                    opacity: 1;
+                }
+            }
+        }
+
+        > .header {
+            display: flex;
+            align-items: flex-start;
+            gap: .95rem;
+
+            img.contactphoto {
+                margin: 0;
+                width: 2.75rem;
+                height: 2.75rem;
+                flex-shrink: 0;
+                border-radius: 50%;
+                object-fit: cover;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+            }
+
+            img.contactphoto.glass-avatar-hidden {
+                display: none !important;
+            }
+
+            .glass-avatar {
+                width: 2.75rem;
+                height: 2.75rem;
+                flex-shrink: 0;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: .92rem;
+                font-weight: 700;
+                letter-spacing: .04em;
+                color: #ffffff;
+                user-select: none;
+                background: ~"linear-gradient(135deg, color-mix(in srgb, var(--g-accent) 85%, white), color-mix(in srgb, var(--g-accent) 62%, var(--g-bg2)))";
+                border: 1px solid rgba(255, 255, 255, .24);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .28);
+            }
+        }
+
+        .header-content {
+            min-height: 2.75rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .header-summary {
+            margin-top: .05rem;
+            font-size: .92rem;
+            line-height: 1.45;
+
+            > span {
+                display: block;
+            }
+
+            a.rcmContactAddress {
+                font-weight: 600;
+                text-decoration: none;
+                transition: color .15s ease;
+
+                .glass-addr-email {
+                    font-weight: 400;
+                    opacity: .66;
+                }
+            }
+
+            .text-nowrap {
+                opacity: .68;
+                font-size: .85rem;
+            }
+        }
+
+        .header-headers {
+            font-size: .88rem;
+            line-height: 1.5;
+            margin-bottom: .35rem;
+
+            .header-title {
+                opacity: .66;
+                font-size: .82rem;
+                font-weight: 500;
+                padding: .15rem 1rem .15rem 0;
+            }
+
+            .header-value {
+                padding: .15rem 0;
+            }
+        }
+
+        .header-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .4rem;
+            margin-top: .65rem;
+
+            a {
+                display: inline-flex;
+                align-items: center;
+                gap: .36rem;
+                margin: 0;
+                padding: .28rem .72rem;
+                border-radius: 999px;
+                font-size: .8rem;
+                font-weight: 500;
+                line-height: 1.3;
+                text-decoration: none;
+                transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
+
+                &:before {
+                    float: none;
+                    display: inline-block;
+                    width: auto;
+                    height: auto;
+                    margin: 0;
+                    line-height: 1;
+                    font-size: .92em;
+                    opacity: .86;
+                }
+
+                &.glass-mail-toggle {
+                    margin-left: auto;
+
+                    &:before {
+                        font-family: 'Icons';
+                        font-style: normal;
+                        font-weight: 900;
+                        content: "\f185"; // sun: switch to original light paper
+                    }
+
+                    &.is-paper:before {
+                        content: "\f186"; // moon: switch back to dark glass
+                    }
+                }
+            }
+        }
+    }
+
+    // Attachments rendered as clean glass chips
+    #message-content .attachmentslist:not(:empty) {
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0;
+        margin: 0 0 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+
+        li {
+            border-radius: 10px;
+            padding: .2rem .7rem;
+            line-height: 1.9rem;
+            transition: background-color .15s ease, border-color .15s ease;
+
+            &:before {
+                line-height: 1.9rem;
+                height: 1.9rem;
+                margin-right: .4rem;
+                opacity: .82;
+            }
+
+            a {
+                line-height: 1.9rem;
+                height: 1.9rem;
+            }
+
+            .attachment-size {
+                opacity: .62;
+                margin-left: .35rem;
+                font-size: .86em;
+            }
+        }
+    }
+
+    // Message notices / remote-image banners
+    #message-objects .ui.alert {
+        border-radius: 12px;
+        padding: .7rem 1rem;
+        margin-bottom: .9rem;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+
+        .btn {
+            border-radius: 8px;
+        }
+    }
+
+    // Inline forwarded headers
+    .message-partheaders {
+        border-radius: 12px 12px 0 0;
+        padding: .65rem 1rem;
+        margin: 1rem 0 0;
+
+        & + .message-part,
+        & + .message-htmlpart {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            margin-top: 0;
+        }
+    }
+
+    // HTML & plain-text email reading surfaces
+    .message-htmlpart,
+    .message-part {
+        border-radius: 16px;
+        padding: 1.75rem 2rem;
+        margin-top: 0;
+        box-sizing: border-box;
+        transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+
+        &:not(:first-child) {
+            margin-top: 1rem;
+            border-top: 0;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .message-htmlpart {
+        overflow: hidden;
+        background-color: #ffffff;
+        color: #22262a;
+
+        &.glass-fullbleed {
+            padding: 0;
+        }
+
+        .rcmBody {
+            overflow-x: auto;
+            overflow-y: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            box-sizing: border-box;
+
+            img {
+                max-width: 100%;
+            }
+
+            > p:first-child,
+            > div:only-child > p:first-child {
+                margin-top: 0;
+            }
+
+            > p:last-child,
+            > div:only-child > p:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .message-part {
+        font-size: .95rem;
+        line-height: 1.65;
+        overflow-wrap: break-word;
+
+        div.pre {
+            font-size: .9rem;
+            line-height: 1.65;
+        }
+
+        blockquote {
+            border-right: 0 !important;
+            border-left-width: 3px;
+            border-radius: 0 10px 10px 0;
+            padding: .65rem 1rem;
+            margin: .75rem 0;
+        }
+    }
+
+    p.image-attachment,
+    fieldset.image-attachment {
+        border-radius: 12px;
+    }
+
+    @media screen and (max-width: 768px) {
+        #layout-content > .content.frame-content {
+            padding: 1rem 1rem 1.75rem;
+        }
+
+        #message-header {
+            padding: 1rem 1.15rem;
+            border-radius: 14px;
+
+            > .subject {
+                font-size: 1.18rem;
+            }
+
+            .header-links a.glass-mail-toggle {
+                margin-left: 0;
+            }
+        }
+
+        .message-htmlpart,
+        .message-part {
+            padding: 1.25rem 1.35rem;
+            border-radius: 14px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        #layout-content > .content.frame-content {
+            padding: .75rem .75rem 1.5rem;
+        }
+
+        .message-htmlpart,
+        .message-part {
+            padding: 1rem 1.1rem;
+        }
+    }
+}
+
+// Dark-mode open-mail surfaces
+html.dark-mode body.task-mail.action-preview,
+html.dark-mode body.task-mail.action-show {
+    #message-header {
+        background: @panel-card;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border: 1px solid rgba(255, 255, 255, .1);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .07);
+
+        > .subject {
+            color: #f4f7f6;
+
+            a.extwin {
+                color: rgba(255, 255, 255, .72);
+
+                &:hover, &:focus {
+                    background: rgba(255, 255, 255, .1);
+                    color: #ffffff;
+                }
+            }
+        }
+
+        > .header img.contactphoto {
+            border: 1px solid rgba(255, 255, 255, .18);
+        }
+
+        .header-summary {
+            color: rgba(255, 255, 255, .74);
+
+            a.rcmContactAddress {
+                color: #f4f7f6;
+
+                &:hover {
+                    color: ~"hsl(from var(--g-accent) h calc(s * 1.45) 74%)";
+                }
+            }
+        }
+
+        .header-links a {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            color: rgba(255, 255, 255, .82);
+
+            &:hover, &:focus {
+                background: ~"color-mix(in srgb, var(--g-accent) 28%, rgba(255, 255, 255, .08))";
+                border-color: ~"color-mix(in srgb, var(--g-accent) 58%, rgba(255, 255, 255, .2))";
+                color: #ffffff;
+            }
+        }
+    }
+
+    #message-content .attachmentslist:not(:empty) li {
+        background: @panel-card;
+        border: 1px solid rgba(255, 255, 255, .11);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .14);
+
+        a.filename,
+        a.filename .attachment-name,
+        a.filename .attachment-size {
+            color: #eef3f1;
+        }
+
+        &:hover {
+            background: ~"color-mix(in srgb, var(--g-accent) 26%, var(--g-bg2))";
+            border-color: ~"color-mix(in srgb, var(--g-accent) 55%, rgba(255, 255, 255, .18))";
+        }
+    }
+
+    #message-objects .ui.alert {
+        background: @panel-card;
+        border: 1px solid rgba(255, 255, 255, .12);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+    }
+
+    .message-partheaders {
+        background: @panel-card;
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-bottom-color: rgba(255, 255, 255, .07);
+    }
+
+    // Elevated light paper card (default fallback / "Original" mode)
+    .message-htmlpart {
+        background-color: #ffffff;
+        color: #22262a;
+        border: 1px solid rgba(255, 255, 255, .14);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, .3);
+    }
+
+    // Plain-text mail glass card
+    .message-part {
+        background: @panel-body;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border: 1px solid rgba(255, 255, 255, .1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .06);
+        color: #eef3f1;
+
+        blockquote {
+            background-color: rgba(255, 255, 255, .04);
+        }
+    }
+}
+
+// Dark-mode adaptive dark glass HTML email rendering (toggled via html.glass-mail-dark)
+html.dark-mode.glass-mail-dark body.task-mail.action-preview,
+html.dark-mode.glass-mail-dark body.task-mail.action-show {
+    .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) {
+        background: @panel-body !important;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        color: #eef3f1 !important;
+        border: 1px solid rgba(255, 255, 255, .1);
+        box-shadow: 0 10px 32px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .06);
+
+        .rcmBody {
+            color: #eef3f1;
+        }
+
+        a:not([style*="background"]) {
+            color: ~"hsl(from var(--g-accent) h calc(s * 1.45) 74%)";
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, .12);
+        }
+
+        blockquote {
+            background-color: rgba(255, 255, 255, .045) !important;
+            border-right: 0 !important;
+            border-left: 3px solid ~"color-mix(in srgb, var(--g-accent) 70%, white)" !important;
+            border-radius: 0 10px 10px 0;
+            padding: .6rem .95rem;
+            color: rgba(238, 243, 241, .82);
+        }
+    }
+
+    .message-htmlpart.glass-native-dark {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, .1);
+        box-shadow: 0 10px 32px rgba(0, 0, 0, .28);
+    }
+
+    .message-htmlpart.glass-measuring {
+        background-color: #ffffff !important;
+        color: #2c363a !important;
+    }
+}
+
+// Light-mode open-mail surfaces
+html:not(.dark-mode) body.task-mail.action-preview,
+html:not(.dark-mode) body.task-mail.action-show {
+    #message-header {
+        background: rgba(255, 255, 255, .74);
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border: 1px solid rgba(255, 255, 255, .82);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, .06), inset 0 1px 0 rgba(255, 255, 255, .95);
+
+        > .subject {
+            color: #1d2125;
+
+            a.extwin {
+                color: #4f565e;
+
+                &:hover, &:focus {
+                    background: rgba(0, 0, 0, .06);
+                    color: var(--g-accent);
+                }
+            }
+        }
+
+        > .header img.contactphoto {
+            border: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .header-summary {
+            color: #4f565e;
+
+            a.rcmContactAddress {
+                color: #1d2125;
+
+                &:hover {
+                    color: var(--g-accent);
+                }
+            }
+        }
+
+        .header-links a {
+            background: rgba(0, 0, 0, .04);
+            border: 1px solid rgba(0, 0, 0, .08);
+            color: #3a4046;
+
+            &:hover, &:focus {
+                background: ~"color-mix(in srgb, var(--g-accent) 12%, white)";
+                border-color: ~"color-mix(in srgb, var(--g-accent) 36%, transparent)";
+                color: var(--g-accent);
+            }
+        }
+    }
+
+    #message-content .attachmentslist:not(:empty) li {
+        background: rgba(255, 255, 255, .78);
+        border: 1px solid rgba(0, 0, 0, .08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+
+        &:hover {
+            background: rgba(255, 255, 255, .95);
+            border-color: ~"color-mix(in srgb, var(--g-accent) 40%, transparent)";
+        }
+    }
+
+    #message-objects .ui.alert {
+        background: rgba(255, 255, 255, .82);
+        border: 1px solid rgba(0, 0, 0, .08);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .05);
+    }
+
+    .message-htmlpart,
+    .message-part {
+        background: rgba(255, 255, 255, .92);
+        border: 1px solid rgba(0, 0, 0, .06);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, .06);
+    }
+
+    .message-part blockquote {
+        background-color: rgba(0, 0, 0, .03);
+    }
 }
