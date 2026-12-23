@@ -459,6 +459,15 @@ body.task-mail.action-show {
             padding: 0;
         }
 
+        &.glass-pad-body .rcmBody {
+            padding: 1.75rem 2rem !important;
+        }
+
+        // Keep unstyled links crisp and high-contrast on light paper cards (instead of pastel dark-mode link tint)
+        a:not([style*="color"]) {
+            color: ~"hsl(from var(--g-accent) h calc(s * 1.15) 36%)";
+        }
+
         .rcmBody {
             overflow-x: auto;
             overflow-y: hidden;
@@ -548,6 +557,10 @@ body.task-mail.action-show {
             padding: 1.25rem 1.35rem;
             border-radius: 14px;
         }
+
+        .message-htmlpart.glass-pad-body .rcmBody {
+            padding: 1.25rem 1.35rem !important;
+        }
     }
 
     @media screen and (max-width: 480px) {
@@ -558,6 +571,10 @@ body.task-mail.action-show {
         .message-htmlpart,
         .message-part {
             padding: 1rem 1.1rem;
+        }
+
+        .message-htmlpart.glass-pad-body .rcmBody {
+            padding: 1rem 1.1rem !important;
         }
     }
 }
@@ -649,6 +666,10 @@ html.dark-mode body.task-mail.action-show {
         color: #22262a;
         border: 1px solid rgba(255, 255, 255, .14);
         box-shadow: 0 12px 36px rgba(0, 0, 0, .3);
+
+        &.glass-fullbleed {
+            background-color: transparent;
+        }
     }
 
     // Plain-text mail glass card

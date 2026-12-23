@@ -267,6 +267,18 @@
         }
     }
 
+    function collectDarkMediaFromRuleList(list) {
+        if (!list) { return; }
+        for (var j = 0; j < list.length; j++) {
+            var rule = list[j];
+            if (rule.media && /prefers-color-scheme\s*:\s*dark/i.test(rule.media.mediaText)) {
+                darkMediaRules.push({ rule: rule, mediaText: rule.media.mediaText });
+            } else if (rule.cssRules && rule.cssRules.length) {
+                collectDarkMediaFromRuleList(rule.cssRules);
+            }
+        }
+    }
+
     function collectEmailDarkMedia(parts) {
         darkMediaRules = [];
         parts.forEach(function (part) {
@@ -275,13 +287,7 @@
                 var sheet = styleEls[i].sheet;
                 if (!sheet) { continue; }
                 try {
-                    var list = sheet.cssRules || [];
-                    for (var j = 0; j < list.length; j++) {
-                        var rule = list[j];
-                        if (rule.media && /prefers-color-scheme\s*:\s*dark/i.test(rule.media.mediaText)) {
-                            darkMediaRules.push({ rule: rule, mediaText: rule.media.mediaText });
-                        }
-                    }
+                    collectDarkMediaFromRuleList(sheet.cssRules);
                 } catch (e) { }
             }
         });
@@ -304,11 +310,30 @@
     }
 
     function detectFullBleed(part, rcmBody) {
+        if (part.classList.contains('glass-light-rescued')) { return; }
+
         var children = [];
         for (var i = 0; i < rcmBody.children.length; i++) {
             var ch = rcmBody.children[i];
             if (!/^(STYLE|SCRIPT|META|LINK|TITLE)$/i.test(ch.tagName)) { children.push(ch); }
         }
+        var rootCs = getComputedStyle(rcmBody);
+        var rootBg = parseColor(rootCs.backgroundColor);
+        var rootHasBg = (rootBg && rootBg.a > 0.35) || (rootCs.backgroundImage && rootCs.backgroundImage !== 'none');
+        var rootIsWhite = rootBg && rootBg.a > 0.35 && luminance(rootBg) > 0.96 && rgbToHsl(rootBg).chroma < 0.04;
+
+        // If rcmBody itself paints a non-white canvas (e.g. a dark marketing email or grey wrapper),
+        // let it fill the rounded card cleanly without a thick white picture frame, and pad inside if unpadded
+        if (rootHasBg && !rootIsWhite) {
+            part.classList.add('glass-fullbleed');
+            var rPadL = parseFloat(rootCs.paddingLeft) || 0;
+            var rPadT = parseFloat(rootCs.paddingTop) || 0;
+            if (rPadL < 14 || rPadT < 14) {
+                part.classList.add('glass-pad-body');
+            }
+            return;
+        }
+
         var probe = children.length === 1 ? children[0] : rcmBody;
         var cs = getComputedStyle(probe);
         var bg = parseColor(cs.backgroundColor);
@@ -335,6 +360,177 @@
         var isWhiteBg = bg && bg.a > 0.2 && luminance(bg) > 0.96 && rgbToHsl(bg).chroma < 0.04;
         if (hasBg && !isWhiteBg && padLeft >= 16 && padTop >= 16) {
             part.classList.add('glass-fullbleed');
+        }
+    }
+
+    function isNeutralDarkCanvas(bg) {
+        return !!(bg && bg.a > 0.4 && luminance(bg) < 0.10 && rgbToHsl(bg).chroma < 0.06);
+    }
+
+    /**
+     * Detect broken mixed-contrast dark-mode forwards (e.g. Apple Mail on iOS forwarding a light
+     * email with a hardcoded #202124 / #1c1c1e wrapper while leaving dark headings or white banners
+     * inside). When viewing in Light / Paper mode, normalize the dark wrapper onto crisp white paper
+     * instead of showing a black box inside a white frame with unreadable dark-on-dark headings.
+     */
+    function buildLightRescueRules(parts) {
+        var rules = [];
+        var idSeq = 0;
+        var maxNodes = 2500;
+
+        parts.forEach(function (part) {
+            var rcmBody = part.querySelector('.rcmBody') || part;
+            var rootBg = parseColor(getComputedStyle(rcmBody).backgroundColor);
+            var firstEl = null;
+            for (var i = 0; i < rcmBody.children.length; i++) {
+                if (!/^(STYLE|SCRIPT|META|LINK|TITLE)$/i.test(rcmBody.children[i].tagName)) {
+                    firstEl = rcmBody.children[i];
+                    break;
+                }
+            }
+            var firstBg = firstEl ? parseColor(getComputedStyle(firstEl).backgroundColor) : null;
+            if (!isNeutralDarkCanvas(rootBg) && !isNeutralDarkCanvas(firstBg)) { return; }
+
+            // Tree-aware scan: detect dark text sitting directly on the dark canvas (never false-triggering on text inside white buttons/cards)
+            var hasBrokenContrast = false;
+            var hasQuote = !!rcmBody.querySelector('blockquote');
+            var hasLightBox = false;
+            var scanned = 0;
+
+            function scanDark(el, onDark) {
+                if (hasBrokenContrast || scanned >= 600 || !el || el.nodeType !== 1) { return; }
+                var nTag = el.tagName.toUpperCase();
+                if (nTag === 'STYLE' || nTag === 'SCRIPT' || nTag === 'IMG' || nTag === 'SVG') { return; }
+                scanned++;
+                var ncs = getComputedStyle(el);
+                var nbg = parseColor(ncs.backgroundColor);
+                var nowOnDark = onDark;
+                if (nbg && nbg.a > 0.4) {
+                    if (luminance(nbg) > 0.60) {
+                        if (luminance(nbg) > 0.85) { hasLightBox = true; }
+                        nowOnDark = false;
+                    } else {
+                        nowOnDark = true;
+                    }
+                }
+                if (nowOnDark) {
+                    var hasDirectText = false;
+                    for (var cn = 0; cn < el.childNodes.length; cn++) {
+                        if (el.childNodes[cn].nodeType === 3 && el.childNodes[cn].nodeValue.trim().length > 2) {
+                            hasDirectText = true;
+                            break;
+                        }
+                    }
+                    if (hasDirectText) {
+                        var nfg = parseColor(ncs.color);
+                        if (nfg && nfg.a > 0.2 && luminance(nfg) < 0.22 && rgbToHsl(nfg).chroma < 0.20) {
+                            hasBrokenContrast = true;
+                            return;
+                        }
+                    }
+                }
+                for (var ci = 0; ci < el.children.length; ci++) {
+                    scanDark(el.children[ci], nowOnDark);
+                }
+            }
+
+            scanDark(rcmBody, true);
+
+            if (!hasBrokenContrast && !(hasQuote && hasLightBox)) { return; }
+
+            part.classList.add('glass-light-rescued');
+            var partSel = part.id ? ('#messagebody #' + part.id) : '#messagebody .message-htmlpart';
+            var visited = 0;
+
+            function walkLight(el, parentState) {
+                if (visited >= maxNodes) { return; }
+                if (!el || el.nodeType !== 1) { return; }
+                var tag = el.tagName.toUpperCase();
+                if (tag === 'STYLE' || tag === 'SCRIPT' || tag === 'SVG' || tag === 'IMG' || tag === 'VIDEO' || tag === 'PICTURE') {
+                    return;
+                }
+                visited++;
+
+                var cs = getComputedStyle(el);
+                var decls = [];
+                var state = parentState;
+
+                var hasBgImg = cs.backgroundImage && cs.backgroundImage !== 'none';
+                if (hasBgImg) {
+                    state = 'preserved';
+                } else {
+                    var bg = parseColor(cs.backgroundColor);
+                    if (bg && bg.a > 0.08) {
+                        if (isNeutralDarkCanvas(bg) && tag !== 'A' && tag !== 'BUTTON' && tag !== 'PRE' && tag !== 'CODE' && tag !== 'KBD') {
+                            decls.push('background-color:transparent !important');
+                            state = 'light-card';
+                        } else if (luminance(bg) > 0.70) {
+                            state = 'light-card';
+                        } else {
+                            // Saturated/intentional dark button or badge
+                            state = 'preserved';
+                        }
+                    }
+                }
+
+                if (state === 'light-card') {
+                    var fg = parseColor(cs.color);
+                    if (fg && fg.a > 0.1) {
+                        var fgLum = luminance(fg);
+                        var fgHsl = rgbToHsl(fg);
+                        if (fgLum > 0.56) {
+                            if (tag === 'A' && fgHsl.chroma >= 0.16) {
+                                decls.push('color:hsl(' + fgHsl.h + ',' + Math.round(Math.min(fgHsl.s * 100, 85)) + '%,38%) !important');
+                            } else if (fgHsl.chroma < 0.18) {
+                                decls.push('color:' + (fgLum > 0.80 ? '#1f2328' : '#525860') + ' !important');
+                            } else {
+                                decls.push('color:hsl(' + fgHsl.h + ',' + Math.round(Math.min(fgHsl.s * 100, 82)) + '%,36%) !important');
+                            }
+                        }
+                    }
+
+                    // Soften white/bright borders on white paper
+                    var sides = ['Top', 'Right', 'Bottom', 'Left'];
+                    for (var s = 0; s < sides.length; s++) {
+                        var side = sides[s];
+                        var bw = parseFloat(cs['border' + side + 'Width']) || 0;
+                        var bs = cs['border' + side + 'Style'];
+                        if (bw > 0 && bs && bs !== 'none') {
+                            var bc = parseColor(cs['border' + side + 'Color']);
+                            if (bc && bc.a > 0.1 && rgbToHsl(bc).chroma < 0.14 && luminance(bc) > 0.88) {
+                                decls.push('border-' + side.toLowerCase() + '-color:rgba(0,0,0,0.12) !important');
+                            }
+                        }
+                    }
+                }
+
+                if (decls.length > 0) {
+                    var lid = String(++idSeq);
+                    el.setAttribute('data-gl', lid);
+                    var sub = el === part ? '[data-gl="' + lid + '"]' : ' [data-gl="' + lid + '"]';
+                    rules.push(
+                        'html:not(.glass-mail-dark) ' + partSel + sub + ',' +
+                        'html:not(.dark-mode) ' + partSel + sub +
+                        '{' + decls.join(';') + '}'
+                    );
+                }
+
+                for (var cIdx = 0; cIdx < el.children.length; cIdx++) {
+                    walkLight(el.children[cIdx], state);
+                }
+            }
+
+            walkLight(rcmBody, 'light-card');
+        });
+
+        if (rules.length > 0) {
+            var styleEl = document.getElementById('glass-mail-light-style');
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = 'glass-mail-light-style';
+                document.head.appendChild(styleEl);
+            }
+            styleEl.textContent = rules.join('\n');
         }
     }
 
@@ -505,18 +701,20 @@
         // Collect email-embedded @media (prefers-color-scheme: dark) rules so Original (Paper) mode can pause them cleanly
         collectEmailDarkMedia(parts);
 
-        // Measure in original light rendering first (synchronously, zero visible flicker)
+        // Measure in original rendering first (synchronously, zero visible flicker)
         var wasDark = document.documentElement.classList.contains('glass-mail-dark');
         document.documentElement.classList.remove('glass-mail-dark');
         toggleEmailDarkMedia(false);
         parts.forEach(function (p) { p.classList.add('glass-measuring'); });
 
+        var isDarkUi = document.documentElement.classList.contains('dark-mode');
+        // Run dark analysis first (its rules are scoped to .glass-mail-dark, currently off, so DOM stays unmodified)
+        if (isDarkUi) { buildDarkRules(parts); }
+        buildLightRescueRules(parts);
+
         parts.forEach(function (p) {
             detectFullBleed(p, p.querySelector('.rcmBody') || p);
         });
-
-        var isDarkUi = document.documentElement.classList.contains('dark-mode');
-        if (isDarkUi) { buildDarkRules(parts); }
 
         parts.forEach(function (p) { p.classList.remove('glass-measuring'); });
         if (wasDark) { document.documentElement.classList.add('glass-mail-dark'); }

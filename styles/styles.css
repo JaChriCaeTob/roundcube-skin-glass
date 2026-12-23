@@ -7376,6 +7376,14 @@ body.task-mail.action-preview .message-htmlpart.glass-fullbleed,
 body.task-mail.action-show .message-htmlpart.glass-fullbleed {
   padding: 0;
 }
+body.task-mail.action-preview .message-htmlpart.glass-pad-body .rcmBody,
+body.task-mail.action-show .message-htmlpart.glass-pad-body .rcmBody {
+  padding: 1.75rem 2rem !important;
+}
+body.task-mail.action-preview .message-htmlpart a:not([style*="color"]),
+body.task-mail.action-show .message-htmlpart a:not([style*="color"]) {
+  color: hsl(from var(--g-accent) h calc(s * 1.15) 36%);
+}
 body.task-mail.action-preview .message-htmlpart .rcmBody,
 body.task-mail.action-show .message-htmlpart .rcmBody {
   overflow-x: auto;
@@ -7468,6 +7476,10 @@ body.task-mail.action-show fieldset.image-attachment {
     padding: 1.25rem 1.35rem;
     border-radius: 14px;
   }
+  body.task-mail.action-preview .message-htmlpart.glass-pad-body .rcmBody,
+  body.task-mail.action-show .message-htmlpart.glass-pad-body .rcmBody {
+    padding: 1.25rem 1.35rem !important;
+  }
 }
 @media screen and (max-width: 480px) {
   body.task-mail.action-preview #layout-content > .content.frame-content,
@@ -7479,6 +7491,10 @@ body.task-mail.action-show fieldset.image-attachment {
   body.task-mail.action-preview .message-part,
   body.task-mail.action-show .message-part {
     padding: 1rem 1.1rem;
+  }
+  body.task-mail.action-preview .message-htmlpart.glass-pad-body .rcmBody,
+  body.task-mail.action-show .message-htmlpart.glass-pad-body .rcmBody {
+    padding: 1rem 1.1rem !important;
   }
 }
 html.dark-mode body.task-mail.action-preview #message-header,
@@ -7571,6 +7587,10 @@ html.dark-mode body.task-mail.action-show .message-htmlpart {
   color: #22262a;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+}
+html.dark-mode body.task-mail.action-preview .message-htmlpart.glass-fullbleed,
+html.dark-mode body.task-mail.action-show .message-htmlpart.glass-fullbleed {
+  background-color: transparent;
 }
 html.dark-mode body.task-mail.action-preview .message-part,
 html.dark-mode body.task-mail.action-show .message-part {
