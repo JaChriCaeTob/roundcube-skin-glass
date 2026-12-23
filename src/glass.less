@@ -480,6 +480,25 @@ body.task-mail.action-show {
                 margin-bottom: 0;
             }
         }
+
+        // Clean modern blockquote styling for forwarded HTML messages (replaces Elastic's double border & 50% white slab)
+        blockquote {
+            background-color: rgba(0, 0, 0, .025);
+            border-left: 3px solid ~"color-mix(in srgb, var(--g-accent) 55%, #b8c2cc)";
+            border-right: 0 !important;
+            border-radius: 0 12px 12px 0;
+            color: inherit;
+            margin: .9rem 0;
+            padding: .85rem 1.15rem;
+            overflow: visible;
+            text-overflow: clip;
+
+            blockquote {
+                margin: .75rem 0;
+                border-left-color: rgba(47, 158, 107, .65);
+                border-right: 0 !important;
+            }
+        }
     }
 
     .message-part {
@@ -650,7 +669,7 @@ html.dark-mode body.task-mail.action-show {
 // Dark-mode adaptive dark glass HTML email rendering (toggled via html.glass-mail-dark)
 html.dark-mode.glass-mail-dark body.task-mail.action-preview,
 html.dark-mode.glass-mail-dark body.task-mail.action-show {
-    .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) {
+    #messagebody .message-htmlpart:not(.glass-measuring) {
         background: @panel-body !important;
         -webkit-backdrop-filter: @glass-blur;
         backdrop-filter: @glass-blur;
@@ -668,26 +687,21 @@ html.dark-mode.glass-mail-dark body.task-mail.action-show {
 
         hr {
             border: 0;
-            border-top: 1px solid rgba(255, 255, 255, .12);
+            border-top: 1px solid rgba(255, 255, 255, .14);
         }
 
         blockquote {
-            background-color: rgba(255, 255, 255, .045) !important;
+            background-color: rgba(255, 255, 255, .04) !important;
             border-right: 0 !important;
             border-left: 3px solid ~"color-mix(in srgb, var(--g-accent) 70%, white)" !important;
-            border-radius: 0 10px 10px 0;
-            padding: .6rem .95rem;
-            color: rgba(238, 243, 241, .82);
+            border-radius: 0 12px 12px 0;
+            padding: .9rem 1.15rem;
+            margin: .9rem 0;
+            color: inherit;
         }
     }
 
-    .message-htmlpart.glass-native-dark {
-        background: transparent;
-        border: 1px solid rgba(255, 255, 255, .1);
-        box-shadow: 0 10px 32px rgba(0, 0, 0, .28);
-    }
-
-    .message-htmlpart.glass-measuring {
+    #messagebody .message-htmlpart.glass-measuring {
         background-color: #ffffff !important;
         color: #2c363a !important;
     }

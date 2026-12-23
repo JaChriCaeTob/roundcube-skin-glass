@@ -7400,6 +7400,24 @@ body.task-mail.action-preview .message-htmlpart .rcmBody > div:only-child > p:la
 body.task-mail.action-show .message-htmlpart .rcmBody > div:only-child > p:last-child {
   margin-bottom: 0;
 }
+body.task-mail.action-preview .message-htmlpart blockquote,
+body.task-mail.action-show .message-htmlpart blockquote {
+  background-color: rgba(0, 0, 0, 0.025);
+  border-left: 3px solid color-mix(in srgb, var(--g-accent) 55%, #b8c2cc);
+  border-right: 0 !important;
+  border-radius: 0 12px 12px 0;
+  color: inherit;
+  margin: 0.9rem 0;
+  padding: 0.85rem 1.15rem;
+  overflow: visible;
+  text-overflow: clip;
+}
+body.task-mail.action-preview .message-htmlpart blockquote blockquote,
+body.task-mail.action-show .message-htmlpart blockquote blockquote {
+  margin: 0.75rem 0;
+  border-left-color: rgba(47, 158, 107, 0.65);
+  border-right: 0 !important;
+}
 body.task-mail.action-preview .message-part,
 body.task-mail.action-show .message-part {
   font-size: 0.95rem;
@@ -7567,8 +7585,8 @@ html.dark-mode body.task-mail.action-preview .message-part blockquote,
 html.dark-mode body.task-mail.action-show .message-part blockquote {
   background-color: rgba(255, 255, 255, 0.04);
 }
-html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring),
-html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) {
+html.dark-mode.glass-mail-dark body.task-mail.action-preview #messagebody .message-htmlpart:not(.glass-measuring),
+html.dark-mode.glass-mail-dark body.task-mail.action-show #messagebody .message-htmlpart:not(.glass-measuring) {
   background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .28) * 100%), transparent) !important;
   -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
   backdrop-filter: blur(var(--g-blur)) saturate(150%);
@@ -7576,36 +7594,31 @@ html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) .rcmBody,
-html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) .rcmBody {
+html.dark-mode.glass-mail-dark body.task-mail.action-preview #messagebody .message-htmlpart:not(.glass-measuring) .rcmBody,
+html.dark-mode.glass-mail-dark body.task-mail.action-show #messagebody .message-htmlpart:not(.glass-measuring) .rcmBody {
   color: #eef3f1;
 }
-html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) a:not([style*="background"]),
-html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) a:not([style*="background"]) {
+html.dark-mode.glass-mail-dark body.task-mail.action-preview #messagebody .message-htmlpart:not(.glass-measuring) a:not([style*="background"]),
+html.dark-mode.glass-mail-dark body.task-mail.action-show #messagebody .message-htmlpart:not(.glass-measuring) a:not([style*="background"]) {
   color: hsl(from var(--g-accent) h calc(s * 1.45) 74%);
 }
-html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) hr,
-html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) hr {
+html.dark-mode.glass-mail-dark body.task-mail.action-preview #messagebody .message-htmlpart:not(.glass-measuring) hr,
+html.dark-mode.glass-mail-dark body.task-mail.action-show #messagebody .message-htmlpart:not(.glass-measuring) hr {
   border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
-html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) blockquote,
-html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart:not(.glass-native-dark):not(.glass-measuring) blockquote {
-  background-color: rgba(255, 255, 255, 0.045) !important;
+html.dark-mode.glass-mail-dark body.task-mail.action-preview #messagebody .message-htmlpart:not(.glass-measuring) blockquote,
+html.dark-mode.glass-mail-dark body.task-mail.action-show #messagebody .message-htmlpart:not(.glass-measuring) blockquote {
+  background-color: rgba(255, 255, 255, 0.04) !important;
   border-right: 0 !important;
   border-left: 3px solid color-mix(in srgb, var(--g-accent) 70%, white) !important;
-  border-radius: 0 10px 10px 0;
-  padding: 0.6rem 0.95rem;
-  color: rgba(238, 243, 241, 0.82);
+  border-radius: 0 12px 12px 0;
+  padding: 0.9rem 1.15rem;
+  margin: 0.9rem 0;
+  color: inherit;
 }
-html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart.glass-native-dark,
-html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart.glass-native-dark {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
-}
-html.dark-mode.glass-mail-dark body.task-mail.action-preview .message-htmlpart.glass-measuring,
-html.dark-mode.glass-mail-dark body.task-mail.action-show .message-htmlpart.glass-measuring {
+html.dark-mode.glass-mail-dark body.task-mail.action-preview #messagebody .message-htmlpart.glass-measuring,
+html.dark-mode.glass-mail-dark body.task-mail.action-show #messagebody .message-htmlpart.glass-measuring {
   background-color: #ffffff !important;
   color: #2c363a !important;
 }

@@ -99,17 +99,26 @@
     }
 
     var mailOverride = null; // per-message toggle ('dark' | 'paper' | null)
+    var darkMediaRules = []; // { rule, mediaText } for email-embedded @media (prefers-color-scheme: dark)
+
+    function toggleEmailDarkMedia(enableDark) {
+        for (var i = 0; i < darkMediaRules.length; i++) {
+            try {
+                darkMediaRules[i].rule.media.mediaText = enableDark ? darkMediaRules[i].mediaText : 'not all';
+            } catch (e) { }
+        }
+    }
 
     function applyMailMode(doc, mode) {
         var root = doc.documentElement;
-        if (mode === 'dark') {
+        var isDark = mode === 'dark';
+        if (isDark) {
             root.classList.add('glass-mail-dark');
         } else {
             root.classList.remove('glass-mail-dark');
         }
         var btn = doc.querySelector('#message-header .header-links a.glass-mail-toggle');
         if (btn) {
-            var isDark = mode === 'dark';
             btn.classList.toggle('is-paper', !isDark);
             btn.textContent = isDark ? t('toggleToPaper') : t('toggleToDark');
             btn.title = isDark ? t('toggleToPaperTitle') : t('toggleToDarkTitle');
@@ -176,7 +185,11 @@
     }
 
     function getInitials(rawName, rawEmail) {
-        var name = (rawName || '').replace(/<[^>]*>/g, '').replace(/["'()\[\]]/g, '').trim();
+        var name = (rawName || '')
+            .replace(/<[^>]*>/g, '')
+            .replace(/["'()\[\]]/g, '')
+            .replace(/\.(de|com|net|org|eu|io|at|ch|info|co\.uk)\b/gi, '')
+            .trim();
         var skip = /^(dr|prof|mr|mrs|ms|herr|frau|dipl|ing)\.?$/i;
         var words = name.split(/[\s,._\-]+/).filter(function (w) {
             return w.length > 0 && !skip.test(w) && /[A-Za-z\u00C0-\u024F0-9]/.test(w);
@@ -254,6 +267,42 @@
         }
     }
 
+    function collectEmailDarkMedia(parts) {
+        darkMediaRules = [];
+        parts.forEach(function (part) {
+            var styleEls = part.querySelectorAll('style');
+            for (var i = 0; i < styleEls.length; i++) {
+                var sheet = styleEls[i].sheet;
+                if (!sheet) { continue; }
+                try {
+                    var list = sheet.cssRules || [];
+                    for (var j = 0; j < list.length; j++) {
+                        var rule = list[j];
+                        if (rule.media && /prefers-color-scheme\s*:\s*dark/i.test(rule.media.mediaText)) {
+                            darkMediaRules.push({ rule: rule, mediaText: rule.media.mediaText });
+                        }
+                    }
+                } catch (e) { }
+            }
+        });
+    }
+
+    function isLogoPlaque(el) {
+        if (!el || el.children.length === 0) { return false; }
+        var text = (el.textContent || '').replace(/\s+/g, '');
+        if (text.length > 0) { return false; }
+        var imgs = el.querySelectorAll('img');
+        if (imgs.length === 0 || imgs.length > 3) { return false; }
+        var hasVisibleImg = false;
+        for (var i = 0; i < imgs.length; i++) {
+            var ir = imgs[i].getBoundingClientRect();
+            if (ir.width >= 20 && ir.height >= 12) { hasVisibleImg = true; break; }
+        }
+        if (!hasVisibleImg) { return false; }
+        var rect = el.getBoundingClientRect();
+        return rect.height > 16 && rect.height <= 160;
+    }
+
     function detectFullBleed(part, rcmBody) {
         var children = [];
         for (var i = 0; i < rcmBody.children.length; i++) {
@@ -294,30 +343,12 @@
         var idSeq = 0;
         var maxNodes = 2500;
         var visited = 0;
-        var adaptedAny = false;
 
         parts.forEach(function (part) {
             var rcmBody = part.querySelector('.rcmBody') || part;
-
-            // Check if the email is already natively dark (e.g. Discord, Apple, Steam dark mails)
-            var firstEl = null;
-            for (var i = 0; i < rcmBody.children.length; i++) {
-                if (!/^(STYLE|SCRIPT|META|LINK|TITLE)$/i.test(rcmBody.children[i].tagName)) {
-                    firstEl = rcmBody.children[i];
-                    break;
-                }
-            }
-            var rootCs = getComputedStyle(rcmBody);
-            var rootBg = parseColor(rootCs.backgroundColor);
-            var firstBg = firstEl ? parseColor(getComputedStyle(firstEl).backgroundColor) : null;
-            var effectiveRootBg = (rootBg && rootBg.a > 0.4) ? rootBg : (firstBg && firstBg.a > 0.4 ? firstBg : null);
-            if (effectiveRootBg && luminance(effectiveRootBg) < 0.25) {
-                part.classList.add('glass-native-dark');
-                part.classList.add('glass-fullbleed');
-                return;
-            }
-
-            adaptedAny = true;
+            var partPrefix = part.id
+                ? 'html.dark-mode.glass-mail-dark #messagebody #' + part.id
+                : 'html.dark-mode.glass-mail-dark #messagebody .message-htmlpart';
 
             function walk(el, parentState, depth, surfaceDepth) {
                 if (visited >= maxNodes) { return; }
@@ -342,38 +373,50 @@
                     if (bg && bg.a > 0.08) {
                         var bgLum = luminance(bg);
                         var bgHsl = rgbToHsl(bg);
-        // Detect pastel/tinted light callouts cleanly even when chroma is modest (e.g. #e8f4fd)
-        var isPastelTint = (bgHsl.chroma > 0.045 && bgHsl.s > 0.28);
-        if (bgLum > 0.70) {
-            if (isPastelTint) {
-                var sat = Math.round(Math.min(bgHsl.s * 100, 62));
-                decls.push('background-color:hsla(' + bgHsl.h + ',' + sat + '%,24%,0.42) !important');
-                nextSurfaceDepth = surfaceDepth + 1;
-            } else if (bgLum > 0.93) {
-                if (surfaceDepth === 0) {
-                    decls.push('background-color:transparent !important');
-                } else {
-                    decls.push('background-color:rgba(255,255,255,0.045) !important');
-                    nextSurfaceDepth = surfaceDepth + 1;
-                }
-            } else {
-                decls.push('background-color:rgba(255,255,255,0.065) !important');
-                nextSurfaceDepth = surfaceDepth + 1;
-            }
-            state = 'dark-card';
-        } else {
-            // Author's intentional dark or saturated color background (buttons, headers, badges)
-            state = 'preserved';
-            // Give very dark CTA buttons crisp separation on the dark glass surface
-            if (parentState === 'dark-card' && bgLum < 0.08 && (tag === 'A' || tag === 'BUTTON' || (tag === 'TD' && el.querySelector('a')))) {
-                if (tag === 'A' || tag === 'BUTTON') {
-                    decls.push('background-color:color-mix(in srgb, var(--g-accent) 52%, rgb(' + Math.round(bg.r) + ',' + Math.round(bg.g) + ',' + Math.round(bg.b) + ')) !important');
-                    decls.push('box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 1px rgba(255,255,255,0.16), 0 6px 16px rgba(0,0,0,0.28) !important');
-                } else {
-                    decls.push('box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18) !important');
-                }
-            }
-        }
+                        // Detect pastel/tinted light callouts cleanly even when chroma is modest (e.g. #e8f4fd)
+                        var isPastelTint = (bgHsl.chroma > 0.045 && bgHsl.s > 0.28);
+                        if (bgLum > 0.70) {
+                            if (bgLum > 0.85 && isLogoPlaque(el)) {
+                                // Keep crisp light plaque behind logo-only banners (e.g. Google Ads) so dark logos stay readable
+                                decls.push('border-radius:10px !important');
+                                decls.push('overflow:hidden !important');
+                                state = 'preserved';
+                            } else if (isPastelTint) {
+                                var sat = Math.round(Math.min(bgHsl.s * 100, 62));
+                                decls.push('background-color:hsla(' + bgHsl.h + ',' + sat + '%,24%,0.42) !important');
+                                nextSurfaceDepth = surfaceDepth + 1;
+                                state = 'dark-card';
+                            } else if (bgLum > 0.93) {
+                                if (surfaceDepth === 0) {
+                                    decls.push('background-color:transparent !important');
+                                } else {
+                                    decls.push('background-color:rgba(255,255,255,0.045) !important');
+                                    nextSurfaceDepth = surfaceDepth + 1;
+                                }
+                                state = 'dark-card';
+                            } else {
+                                decls.push('background-color:rgba(255,255,255,0.065) !important');
+                                nextSurfaceDepth = surfaceDepth + 1;
+                                state = 'dark-card';
+                            }
+                        } else if (bgLum < 0.08 && bgHsl.chroma < 0.06 && tag !== 'A' && tag !== 'BUTTON' && tag !== 'PRE' && tag !== 'CODE' && tag !== 'KBD' && !(tag === 'TD' && el.querySelector('a') && (el.textContent || '').trim().length < 40)) {
+                            // Flat neutral dark-grey canvas (e.g. #202124 / #1c1c1e from iOS/Gmail dark-mode forwards):
+                            // blend cleanly into the Glass surface and still rescue any dark text/links inside
+                            decls.push('background-color:transparent !important');
+                            state = 'dark-card';
+                        } else {
+                            // Author's intentional dark or saturated color background (buttons, headers, badges)
+                            state = 'preserved';
+                            // Give very dark CTA buttons crisp separation on the dark glass surface
+                            if (parentState === 'dark-card' && bgLum < 0.08 && (tag === 'A' || tag === 'BUTTON' || (tag === 'TD' && el.querySelector('a')))) {
+                                if (tag === 'A' || tag === 'BUTTON') {
+                                    decls.push('background-color:color-mix(in srgb, var(--g-accent) 52%, rgb(' + Math.round(bg.r) + ',' + Math.round(bg.g) + ',' + Math.round(bg.b) + ')) !important');
+                                    decls.push('box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 1px rgba(255,255,255,0.16), 0 6px 16px rgba(0,0,0,0.28) !important');
+                                } else {
+                                    decls.push('box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18) !important');
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -420,7 +463,7 @@
                                 var bcHsl = rgbToHsl(bc);
                                 var bcLum = luminance(bc);
                                 if (bcHsl.chroma < 0.16 && (bcLum > 0.55 || bcLum < 0.15)) {
-                                    decls.push('border-' + side.toLowerCase() + '-color:rgba(255,255,255,0.13) !important');
+                                    decls.push('border-' + side.toLowerCase() + '-color:rgba(255,255,255,0.14) !important');
                                 }
                             }
                         }
@@ -430,7 +473,10 @@
                 if (decls.length > 0) {
                     var gid = String(++idSeq);
                     el.setAttribute('data-gm', gid);
-                    rules.push('html.dark-mode.glass-mail-dark .message-htmlpart [data-gm="' + gid + '"]{' + decls.join(';') + '}');
+                    var sel = el === part
+                        ? partPrefix + '[data-gm="' + gid + '"]'
+                        : partPrefix + ' [data-gm="' + gid + '"]';
+                    rules.push(sel + '{' + decls.join(';') + '}');
                 }
 
                 for (var cIdx = 0; cIdx < el.children.length; cIdx++) {
@@ -450,16 +496,19 @@
             }
             styleEl.textContent = rules.join('\n');
         }
-        return adaptedAny;
     }
 
     function enhanceHtmlParts() {
         var parts = Array.prototype.slice.call(document.querySelectorAll('#messagebody .message-htmlpart'));
         if (!parts.length) { return; }
 
+        // Collect email-embedded @media (prefers-color-scheme: dark) rules so Original (Paper) mode can pause them cleanly
+        collectEmailDarkMedia(parts);
+
         // Measure in original light rendering first (synchronously, zero visible flicker)
         var wasDark = document.documentElement.classList.contains('glass-mail-dark');
         document.documentElement.classList.remove('glass-mail-dark');
+        toggleEmailDarkMedia(false);
         parts.forEach(function (p) { p.classList.add('glass-measuring'); });
 
         parts.forEach(function (p) {
@@ -467,13 +516,16 @@
         });
 
         var isDarkUi = document.documentElement.classList.contains('dark-mode');
-        var adaptedAny = isDarkUi ? buildDarkRules(parts) : false;
+        if (isDarkUi) { buildDarkRules(parts); }
 
         parts.forEach(function (p) { p.classList.remove('glass-measuring'); });
         if (wasDark) { document.documentElement.classList.add('glass-mail-dark'); }
+        // Keep email-embedded @media (prefers-color-scheme: dark) paused in both modes so
+        // Dark Glass uses consistent theme adaptation and Original Paper stays authentically light
+        toggleEmailDarkMedia(false);
 
-        // Add 1-click "Original / Dark" toggle chip in dark mode for non-native-dark HTML emails
-        if (isDarkUi && adaptedAny) {
+        // Always provide the 1-click "Original / Dark" toggle chip in dark mode for HTML emails
+        if (isDarkUi) {
             var links = document.querySelector('#message-header .header-links');
             if (links && !links.querySelector('a.glass-mail-toggle')) {
                 var btn = document.createElement('a');
