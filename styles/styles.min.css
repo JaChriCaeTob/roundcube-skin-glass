@@ -7724,3 +7724,623 @@ html:not(.dark-mode) body.task-mail.action-preview .message-part blockquote,
 html:not(.dark-mode) body.task-mail.action-show .message-part blockquote {
   background-color: rgba(0, 0, 0, 0.03);
 }
+body.task-mail.action-compose #compose-content > form.formcontent {
+  padding: 1.35rem 1.75rem 2rem;
+  box-sizing: border-box;
+}
+body.task-mail.action-compose #compose-objects,
+body.task-mail.action-compose #compose-headers,
+body.task-mail.action-compose #composebodycontainer {
+  max-width: 1020px;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.task-mail.action-compose #compose-headers {
+  border-radius: 16px;
+  padding: 1rem 1.35rem 0.6rem;
+  margin-bottom: 1rem;
+}
+body.task-mail.action-compose #compose-headers .compose-headers .form-group.row {
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+body.task-mail.action-compose #compose-headers .compose-headers .form-group.row:last-child {
+  margin-bottom: 0.35rem;
+}
+body.task-mail.action-compose #compose-headers .compose-headers .form-group.row > label.col-form-label {
+  flex: 0 0 88px;
+  max-width: 88px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  opacity: 0.74;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+  padding-right: 0.5rem;
+}
+body.task-mail.action-compose #compose-headers .compose-headers .form-group.row > .col-10 {
+  flex: 1 1 0%;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+body.task-mail.action-compose #compose-headers .form-control,
+body.task-mail.action-compose #compose-headers .custom-select,
+body.task-mail.action-compose #compose-headers ul.recipient-input {
+  border-radius: 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body.task-mail.action-compose #compose-headers #compose-subject {
+  font-weight: 600;
+}
+body.task-mail.action-compose #compose-headers .input-group > .form-control,
+body.task-mail.action-compose #compose-headers .input-group > .custom-select,
+body.task-mail.action-compose #compose-headers .input-group > ul.recipient-input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+body.task-mail.action-compose #compose-headers .input-group .input-group-append .input-group-text {
+  border-radius: 0;
+  padding: 0 0.65rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+body.task-mail.action-compose #compose-headers .input-group .input-group-append:last-child .input-group-text {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+body.task-mail.action-compose #compose-headers .recipient-input {
+  padding: 0.25rem 0.6rem;
+  min-height: calc(1.5em + 0.75rem + 2px);
+  align-items: center;
+  gap: 0.3rem;
+}
+body.task-mail.action-compose #compose-headers .recipient-input li.recipient {
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem 0.12rem 0.7rem;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  align-items: center;
+}
+body.task-mail.action-compose #compose-headers .recipient-input li.recipient a.button.icon.delete {
+  opacity: 0.7;
+  margin-left: 0.25rem;
+  transition: opacity 0.12s ease;
+}
+body.task-mail.action-compose #compose-headers .recipient-input li.recipient a.button.icon.delete:hover {
+  opacity: 1;
+}
+body.task-mail.action-compose #compose-headers .recipient-input li.input {
+  margin: 0;
+}
+body.task-mail.action-compose #compose-headers .recipient-input li.input input {
+  margin: 0;
+  padding: 0.15rem 0.25rem;
+}
+body.task-mail.action-compose #composebodycontainer div.tox.tox-tinymce {
+  border-radius: 16px !important;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar-overlord > div,
+body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar,
+body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__primary,
+body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__overflow {
+  background-image: none !important;
+}
+body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__primary {
+  padding: 0.3rem 0.55rem;
+  gap: 0.15rem;
+}
+body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__group {
+  padding: 0 0.3rem;
+}
+body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn,
+body.task-mail.action-compose #composebodycontainer div.tox .tox-split-button {
+  border-radius: 8px !important;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+body.task-mail.action-compose #composebodycontainer div.tox .tox-edit-area__iframe {
+  background: transparent !important;
+}
+body.task-mail.action-compose #composebodycontainer textarea#composebody {
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  min-height: 360px;
+}
+body.task-mail.action-compose #compose-content > .formbuttons {
+  padding: 0.65rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: auto;
+  min-height: 58px;
+  line-height: normal;
+}
+body.task-mail.action-compose #compose-content > .formbuttons .btn.btn-primary.send {
+  padding: 0.5rem 1.35rem;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--g-accent) 42%, transparent), inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+body.task-mail.action-compose #compose-content > .formbuttons .btn.btn-primary.send:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--g-accent) 52%, transparent), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+body.task-mail.action-compose #compose-content > .formbuttons .float-right {
+  float: none !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+body.task-mail.action-compose #compose-content > .formbuttons a.extwin,
+body.task-mail.action-compose #compose-content > .formbuttons a.glass-compose-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+body.task-mail.action-compose #compose-content > .formbuttons a.extwin:before,
+body.task-mail.action-compose #compose-content > .formbuttons a.glass-compose-toggle:before {
+  float: none;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  line-height: 1;
+  font-size: 0.95em;
+  opacity: 0.86;
+}
+body.task-mail.action-compose #compose-content > .formbuttons a.glass-compose-toggle:before {
+  font-family: 'Icons';
+  font-style: normal;
+  font-weight: 900;
+  content: "\f185";
+}
+body.task-mail.action-compose #compose-content > .formbuttons a.glass-compose-toggle.is-paper:before {
+  content: "\f186";
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right {
+  min-width: 280px;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload {
+  margin: 1rem 1rem 0.75rem;
+  padding: 1rem !important;
+  border-radius: 14px;
+  border-width: 1.5px;
+  border-style: dashed;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .upload-form {
+  padding-bottom: 0.75rem;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .upload-form .hint {
+  font-size: 0.8rem;
+  opacity: 0.68;
+  margin-bottom: 0.6rem;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .upload-form button.attach {
+  border-radius: 10px;
+  padding: 0.42rem 1rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) {
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li {
+  border-radius: 9px;
+  padding: 0.22rem 2.1rem 0.22rem 0.65rem;
+  margin: 0.3rem 0;
+  line-height: 1.85rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li:before {
+  line-height: 1.85rem;
+  height: 1.85rem;
+  margin-right: 0.45rem;
+  opacity: 0.78;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a {
+  line-height: 1.85rem;
+  height: 1.85rem;
+  font-size: 0.86rem;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li .attachment-size {
+  opacity: 0.6;
+  font-size: 0.84em;
+  margin-left: 0.25rem;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.delete,
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.cancelupload {
+  right: 0.45rem;
+  opacity: 0.68;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.delete:hover,
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.cancelupload:hover {
+  opacity: 1;
+  color: #ff6b6b;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload.droptarget:after {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0.75rem auto 0.15rem;
+  opacity: 0.3;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload.droptarget.hover:after {
+  opacity: 0.85;
+  transform: translateY(2px);
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent {
+  margin: 0.75rem 1rem 1.25rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 14px;
+  height: auto;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row {
+  align-items: center;
+  margin-bottom: 0;
+  padding: 0.48rem 0;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row:last-child {
+  border-bottom: 0;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row label.col-form-label {
+  font-size: 0.85rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0.84;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row .form-check {
+  display: flex;
+  justify-content: flex-end;
+  padding-left: 0;
+}
+body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row .custom-select {
+  border-radius: 9px;
+  font-size: 0.85rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  height: auto;
+}
+@media screen and (max-width: 768px) {
+  body.task-mail.action-compose #compose-content > form.formcontent {
+    padding: 0.9rem 0.9rem 1.5rem;
+  }
+  body.task-mail.action-compose #compose-headers {
+    padding: 0.85rem 1rem 0.45rem;
+    border-radius: 14px;
+  }
+  body.task-mail.action-compose #compose-headers .compose-headers .form-group.row > label.col-form-label {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-bottom: 0.2rem;
+  }
+  body.task-mail.action-compose #compose-content > .formbuttons {
+    padding: 0.55rem 0.9rem;
+  }
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right {
+  border-left-color: rgba(255, 255, 255, 0.08);
+}
+html.dark-mode body.task-mail.action-compose #compose-headers {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+html.dark-mode body.task-mail.action-compose #compose-headers .form-control,
+html.dark-mode body.task-mail.action-compose #compose-headers .custom-select,
+html.dark-mode body.task-mail.action-compose #compose-headers ul.recipient-input {
+  background-color: rgba(0, 0, 0, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  color: #eef3f1 !important;
+}
+html.dark-mode body.task-mail.action-compose #compose-headers .form-control:focus,
+html.dark-mode body.task-mail.action-compose #compose-headers .custom-select:focus,
+html.dark-mode body.task-mail.action-compose #compose-headers ul.recipient-input:focus,
+html.dark-mode body.task-mail.action-compose #compose-headers .form-control.focus,
+html.dark-mode body.task-mail.action-compose #compose-headers .custom-select.focus,
+html.dark-mode body.task-mail.action-compose #compose-headers ul.recipient-input.focus {
+  background-color: rgba(0, 0, 0, 0.34) !important;
+  border-color: var(--g-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-accent) 28%, transparent) !important;
+}
+html.dark-mode body.task-mail.action-compose #compose-headers .input-group .input-group-append .input-group-text {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+html.dark-mode body.task-mail.action-compose #compose-headers .input-group .input-group-append .input-group-text:hover,
+html.dark-mode body.task-mail.action-compose #compose-headers .input-group .input-group-append .input-group-text:focus {
+  background-color: color-mix(in srgb, var(--g-accent) 30%, rgba(255, 255, 255, .08)) !important;
+  color: #ffffff !important;
+}
+html.dark-mode body.task-mail.action-compose #compose-headers .recipient-input li.recipient {
+  background-color: color-mix(in srgb, var(--g-accent) 30%, rgba(255, 255, 255, .08)) !important;
+  border: 1px solid color-mix(in srgb, var(--g-accent) 55%, rgba(255, 255, 255, .18)) !important;
+  color: #f4f7f6 !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox.tox-tinymce {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.26);
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox.tox-tinymce.focused {
+  border-color: color-mix(in srgb, var(--g-accent) 72%, rgba(255, 255, 255, .2)) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28), 0 0 0 3px color-mix(in srgb, var(--g-accent) 26%, transparent) !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-editor-header,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar-overlord,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar-overlord > div,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__primary,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__overflow {
+  background-color: color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1)) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar-overlord > div {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__group:not(:last-of-type) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-split-button {
+  color: rgba(238, 243, 241, 0.88) !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn svg,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-split-button svg {
+  fill: rgba(238, 243, 241, 0.88) !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn:hover,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-split-button:hover,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn:focus,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-split-button:focus {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn:hover svg,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-split-button:hover svg,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn:focus svg,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-split-button:focus svg {
+  fill: #ffffff !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn--enabled,
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-tbtn--enabled:hover {
+  background-color: color-mix(in srgb, var(--g-accent) 42%, rgba(255, 255, 255, .08)) !important;
+  color: #ffffff !important;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer div.tox .tox-edit-area {
+  background-color: #ffffff;
+}
+html.dark-mode body.task-mail.action-compose #composebodycontainer textarea#composebody {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .28) * 100%), transparent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  color: #eef3f1 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+html.dark-mode body.task-mail.action-compose #compose-content > .formbuttons {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+html.dark-mode body.task-mail.action-compose #compose-content > .formbuttons a.extwin,
+html.dark-mode body.task-mail.action-compose #compose-content > .formbuttons a.glass-compose-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: rgba(255, 255, 255, 0.84);
+}
+html.dark-mode body.task-mail.action-compose #compose-content > .formbuttons a.extwin:hover,
+html.dark-mode body.task-mail.action-compose #compose-content > .formbuttons a.glass-compose-toggle:hover,
+html.dark-mode body.task-mail.action-compose #compose-content > .formbuttons a.extwin:focus,
+html.dark-mode body.task-mail.action-compose #compose-content > .formbuttons a.glass-compose-toggle:focus {
+  background: color-mix(in srgb, var(--g-accent) 28%, rgba(255, 255, 255, .08));
+  border-color: color-mix(in srgb, var(--g-accent) 58%, rgba(255, 255, 255, .2));
+  color: #ffffff;
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload.droptarget.hover {
+  border-color: var(--g-accent);
+  background: color-mix(in srgb, var(--g-accent) 18%, var(--g-bg2));
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .upload-form button.attach {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f7f6;
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .upload-form button.attach:hover {
+  background: color-mix(in srgb, var(--g-accent) 34%, rgba(255, 255, 255, .08));
+  border-color: color-mix(in srgb, var(--g-accent) 60%, rgba(255, 255, 255, .22));
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a,
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.filename,
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li .attachment-name,
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li .attachment-size {
+  color: #eef3f1;
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li:hover {
+  background: color-mix(in srgb, var(--g-accent) 22%, rgba(255, 255, 255, .06));
+  border-color: color-mix(in srgb, var(--g-accent) 48%, rgba(255, 255, 255, .16));
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent {
+  background: color-mix(in srgb, var(--g-bg2) calc((var(--g-alpha) + .24) * 100%), transparent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row:last-child {
+  border-bottom: 0;
+}
+html.dark-mode body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row .custom-select {
+  background-color: rgba(0, 0, 0, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #eef3f1 !important;
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-compose #composebodycontainer div.tox.tox-tinymce {
+  background: color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+html.dark-mode.glass-mail-dark body.task-mail.action-compose #composebodycontainer div.tox .tox-edit-area {
+  background-color: color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1)) !important;
+}
+html.dark-mode .tox .tox-menu,
+html.dark-mode .tox .tox-pop__dialog,
+html.dark-mode .tox .tox-dialog {
+  background: color-mix(in srgb, var(--g-bg2) 88%, transparent) !important;
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.38) !important;
+}
+html.dark-mode .tox .tox-dialog__header,
+html.dark-mode .tox .tox-dialog__body,
+html.dark-mode .tox .tox-dialog__footer {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+html.dark-mode .tox .tox-collection__item {
+  border-radius: 8px;
+  color: #eef3f1 !important;
+}
+html.dark-mode .tox .tox-collection__item--active,
+html.dark-mode .tox .tox-collection__item--enabled {
+  background-color: color-mix(in srgb, var(--g-accent) 45%, rgba(255, 255, 255, .08)) !important;
+  color: #ffffff !important;
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right {
+  border-left-color: rgba(0, 0, 0, 0.07);
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-headers {
+  background: rgba(255, 255, 255, 0.76);
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  backdrop-filter: blur(var(--g-blur)) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-headers .form-control,
+html:not(.dark-mode) body.task-mail.action-compose #compose-headers .custom-select,
+html:not(.dark-mode) body.task-mail.action-compose #compose-headers ul.recipient-input {
+  background-color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1d2125;
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-headers .input-group .input-group-append .input-group-text {
+  background-color: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #3a4046;
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-headers .input-group .input-group-append .input-group-text:hover {
+  background-color: color-mix(in srgb, var(--g-accent) 12%, white);
+  color: var(--g-accent);
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-headers .recipient-input li.recipient {
+  background-color: color-mix(in srgb, var(--g-accent) 12%, white);
+  border: 1px solid color-mix(in srgb, var(--g-accent) 34%, transparent);
+  color: #1d2125;
+}
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer div.tox.tox-tinymce {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer div.tox .tox-editor-header,
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar-overlord,
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar-overlord > div,
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar,
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar__primary {
+  background-color: rgba(248, 250, 251, 0.92) !important;
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer div.tox .tox-toolbar-overlord > div {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
+}
+html:not(.dark-mode) body.task-mail.action-compose #composebodycontainer textarea#composebody {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-content > .formbuttons {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-content > .formbuttons a.extwin {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #3a4046;
+}
+html:not(.dark-mode) body.task-mail.action-compose #compose-content > .formbuttons a.extwin:hover {
+  background: color-mix(in srgb, var(--g-accent) 12%, white);
+  border-color: color-mix(in srgb, var(--g-accent) 35%, transparent);
+  color: var(--g-accent);
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload,
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .upload-form button.attach {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #1d2125;
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .upload-form button.attach:hover {
+  background: color-mix(in srgb, var(--g-accent) 14%, white);
+  border-color: color-mix(in srgb, var(--g-accent) 42%, transparent);
+  color: var(--g-accent);
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.filename,
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li .attachment-name,
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li .attachment-size {
+  color: #1d2125;
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.delete,
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.cancelupload,
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.dropdown {
+  color: rgba(0, 0, 0, 0.48);
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.delete:hover,
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.cancelupload:hover,
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-attachments.file-upload .attachmentslist:not(:empty) li a.dropdown:hover {
+  color: #d9383a;
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+html:not(.dark-mode) body.task-mail.action-compose #layout-sidebar.sidebar-right #compose-options.formcontent .form-group.row:last-child {
+  border-bottom: 0;
+}

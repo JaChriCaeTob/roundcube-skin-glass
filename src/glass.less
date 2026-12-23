@@ -808,3 +808,768 @@ html:not(.dark-mode) body.task-mail.action-show {
         background-color: rgba(0, 0, 0, .03);
     }
 }
+
+// ---------- Compose View (Headers, TinyMCE, Sidebar Options & Attachments) ----------
+body.task-mail.action-compose {
+    #compose-content > form.formcontent {
+        padding: 1.35rem 1.75rem 2rem;
+        box-sizing: border-box;
+    }
+
+    #compose-objects,
+    #compose-headers,
+    #composebodycontainer {
+        max-width: 1020px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    // Header card (Von / An / CC / BCC / Betreff)
+    #compose-headers {
+        border-radius: 16px;
+        padding: 1rem 1.35rem .6rem;
+        margin-bottom: 1rem;
+
+        .compose-headers .form-group.row {
+            align-items: center;
+            margin-bottom: .6rem;
+
+            &:last-child {
+                margin-bottom: .35rem;
+            }
+
+            > label.col-form-label {
+                flex: 0 0 88px;
+                max-width: 88px;
+                font-size: .86rem;
+                font-weight: 500;
+                opacity: .74;
+                padding-top: .35rem;
+                padding-bottom: .35rem;
+                padding-right: .5rem;
+            }
+
+            > .col-10 {
+                flex: 1 1 0%;
+                width: auto;
+                max-width: none;
+                min-width: 0;
+            }
+        }
+
+        .form-control,
+        .custom-select,
+        ul.recipient-input {
+            border-radius: 10px;
+            transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+        }
+
+        #compose-subject {
+            font-weight: 600;
+        }
+
+        .input-group {
+            > .form-control,
+            > .custom-select,
+            > ul.recipient-input {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+            .input-group-append {
+                .input-group-text {
+                    border-radius: 0;
+                    padding: 0 .65rem;
+                    transition: background-color .15s ease, color .15s ease;
+                }
+
+                &:last-child .input-group-text {
+                    border-top-right-radius: 10px;
+                    border-bottom-right-radius: 10px;
+                }
+            }
+        }
+
+        // Sleek pill chips for recipients ("Tobias Voit x")
+        .recipient-input {
+            padding: .25rem .6rem;
+            min-height: calc(1.5em + .75rem + 2px);
+            align-items: center;
+            gap: .3rem;
+
+            li.recipient {
+                border-radius: 999px;
+                padding: .12rem .55rem .12rem .7rem;
+                margin: 0;
+                font-size: .84rem;
+                line-height: 1.5;
+                align-items: center;
+
+                a.button.icon.delete {
+                    opacity: .7;
+                    margin-left: .25rem;
+                    transition: opacity .12s ease;
+
+                    &:hover {
+                        opacity: 1;
+                    }
+                }
+            }
+
+            li.input {
+                margin: 0;
+
+                input {
+                    margin: 0;
+                    padding: .15rem .25rem;
+                }
+            }
+        }
+    }
+
+    // Editor container (TinyMCE & plain-text textarea)
+    #composebodycontainer {
+        div.tox.tox-tinymce {
+            border-radius: 16px !important;
+            overflow: hidden;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+        div.tox .tox-toolbar-overlord > div,
+        div.tox .tox-toolbar,
+        div.tox .tox-toolbar__primary,
+        div.tox .tox-toolbar__overflow {
+            background-image: none !important;
+        }
+
+        div.tox .tox-toolbar__primary {
+            padding: .3rem .55rem;
+            gap: .15rem;
+        }
+
+        div.tox .tox-toolbar__group {
+            padding: 0 .3rem;
+        }
+
+        div.tox .tox-tbtn,
+        div.tox .tox-split-button {
+            border-radius: 8px !important;
+            transition: background-color .14s ease, color .14s ease;
+        }
+
+        div.tox .tox-edit-area__iframe {
+            background: transparent !important;
+        }
+
+        textarea#composebody {
+            border-radius: 16px;
+            padding: 1.5rem 1.75rem;
+            font-size: .95rem;
+            line-height: 1.65;
+            min-height: 360px;
+        }
+    }
+
+    // Bottom send footer bar
+    #compose-content > .formbuttons {
+        padding: .65rem 1.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        height: auto;
+        min-height: 58px;
+        line-height: normal;
+
+        .btn.btn-primary.send {
+            padding: .5rem 1.35rem;
+            border-radius: 10px;
+            font-weight: 600;
+            letter-spacing: .01em;
+            box-shadow: ~"0 4px 16px color-mix(in srgb, var(--g-accent) 42%, transparent), inset 0 1px 0 rgba(255, 255, 255, .22)";
+            transition: transform .12s ease, box-shadow .15s ease, filter .15s ease;
+
+            &:hover {
+                filter: brightness(1.07);
+                box-shadow: ~"0 6px 20px color-mix(in srgb, var(--g-accent) 52%, transparent), inset 0 1px 0 rgba(255, 255, 255, .28)";
+            }
+        }
+
+        .float-right {
+            float: none !important;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-left: auto;
+        }
+
+        a.extwin,
+        a.glass-compose-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: .38rem;
+            padding: .34rem .78rem;
+            border-radius: 999px;
+            font-size: .82rem;
+            font-weight: 500;
+            line-height: 1.3;
+            text-decoration: none;
+            transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+
+            &:before {
+                float: none;
+                display: inline-block;
+                width: auto;
+                height: auto;
+                margin: 0;
+                line-height: 1;
+                font-size: .95em;
+                opacity: .86;
+            }
+        }
+
+        a.glass-compose-toggle {
+            &:before {
+                font-family: 'Icons';
+                font-style: normal;
+                font-weight: 900;
+                content: "\f185";
+            }
+
+            &.is-paper:before {
+                content: "\f186";
+            }
+        }
+    }
+
+    // Right sidebar: Attachments & Options cards
+    #layout-sidebar.sidebar-right {
+        min-width: 280px;
+
+        #compose-attachments.file-upload {
+            margin: 1rem 1rem .75rem;
+            padding: 1rem !important;
+            border-radius: 14px;
+            border-width: 1.5px;
+            border-style: dashed;
+            transition: border-color .18s ease, background-color .18s ease;
+
+            .upload-form {
+                padding-bottom: .75rem;
+
+                .hint {
+                    font-size: .8rem;
+                    opacity: .68;
+                    margin-bottom: .6rem;
+                }
+
+                button.attach {
+                    border-radius: 10px;
+                    padding: .42rem 1rem;
+                    font-size: .86rem;
+                    font-weight: 500;
+                }
+            }
+
+            .attachmentslist:not(:empty) {
+                margin-top: .25rem;
+                padding-top: .5rem;
+
+                li {
+                    border-radius: 9px;
+                    padding: .22rem 2.1rem .22rem .65rem;
+                    margin: .3rem 0;
+                    line-height: 1.85rem;
+                    transition: background-color .15s ease, border-color .15s ease;
+
+                    &:before {
+                        line-height: 1.85rem;
+                        height: 1.85rem;
+                        margin-right: .45rem;
+                        opacity: .78;
+                    }
+
+                    a {
+                        line-height: 1.85rem;
+                        height: 1.85rem;
+                        font-size: .86rem;
+                    }
+
+                    .attachment-size {
+                        opacity: .6;
+                        font-size: .84em;
+                        margin-left: .25rem;
+                    }
+
+                    a.delete,
+                    a.cancelupload {
+                        right: .45rem;
+                        opacity: .68;
+
+                        &:hover {
+                            opacity: 1;
+                            color: #ff6b6b;
+                        }
+                    }
+                }
+            }
+
+            // Replace the giant 10rem drop arrow with a subtle compact drop hint
+            &.droptarget:after {
+                width: 2.25rem;
+                height: 2.25rem;
+                margin: .75rem auto .15rem;
+                opacity: .3;
+                transition: opacity .18s ease, transform .18s ease;
+            }
+
+            &.droptarget.hover:after {
+                opacity: .85;
+                transform: translateY(2px);
+            }
+        }
+
+        #compose-options.formcontent {
+            margin: .75rem 1rem 1.25rem;
+            padding: .75rem 1.1rem;
+            border-radius: 14px;
+            height: auto;
+
+            .form-group.row {
+                align-items: center;
+                margin-bottom: 0;
+                padding: .48rem 0;
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+
+                label.col-form-label {
+                    font-size: .85rem;
+                    padding-top: 0;
+                    padding-bottom: 0;
+                    opacity: .84;
+                }
+
+                .form-check {
+                    display: flex;
+                    justify-content: flex-end;
+                    padding-left: 0;
+                }
+
+                .custom-select {
+                    border-radius: 9px;
+                    font-size: .85rem;
+                    padding-top: .3rem;
+                    padding-bottom: .3rem;
+                    height: auto;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        #compose-content > form.formcontent {
+            padding: .9rem .9rem 1.5rem;
+        }
+
+        #compose-headers {
+            padding: .85rem 1rem .45rem;
+            border-radius: 14px;
+
+            .compose-headers .form-group.row > label.col-form-label {
+                flex: 0 0 100%;
+                max-width: 100%;
+                padding-bottom: .2rem;
+            }
+        }
+
+        #compose-content > .formbuttons {
+            padding: .55rem .9rem;
+        }
+    }
+}
+
+// Dark-mode Compose & TinyMCE Glass surfaces
+html.dark-mode body.task-mail.action-compose {
+    #layout-sidebar.sidebar-right {
+        border-left-color: rgba(255, 255, 255, .08);
+    }
+
+    #compose-headers {
+        background: @panel-card;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border: 1px solid rgba(255, 255, 255, .1);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .07);
+
+        .form-control,
+        .custom-select,
+        ul.recipient-input {
+            background-color: rgba(0, 0, 0, .24) !important;
+            border-color: rgba(255, 255, 255, .11) !important;
+            color: #eef3f1 !important;
+
+            &:focus,
+            &.focus {
+                background-color: rgba(0, 0, 0, .34) !important;
+                border-color: var(--g-accent) !important;
+                box-shadow: ~"0 0 0 3px color-mix(in srgb, var(--g-accent) 28%, transparent)" !important;
+            }
+        }
+
+        .input-group .input-group-append .input-group-text {
+            background-color: rgba(255, 255, 255, .06) !important;
+            border-color: rgba(255, 255, 255, .11) !important;
+            color: rgba(255, 255, 255, .78) !important;
+
+            &:hover,
+            &:focus {
+                background-color: ~"color-mix(in srgb, var(--g-accent) 30%, rgba(255, 255, 255, .08))" !important;
+                color: #ffffff !important;
+            }
+        }
+
+        .recipient-input li.recipient {
+            background-color: ~"color-mix(in srgb, var(--g-accent) 30%, rgba(255, 255, 255, .08))" !important;
+            border: 1px solid ~"color-mix(in srgb, var(--g-accent) 55%, rgba(255, 255, 255, .18))" !important;
+            color: #f4f7f6 !important;
+        }
+    }
+
+    #composebodycontainer {
+        div.tox.tox-tinymce {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .13) !important;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, .26);
+
+            &.focused {
+                border-color: ~"color-mix(in srgb, var(--g-accent) 72%, rgba(255, 255, 255, .2))" !important;
+                box-shadow: ~"0 12px 34px rgba(0, 0, 0, .28), 0 0 0 3px color-mix(in srgb, var(--g-accent) 26%, transparent)" !important;
+            }
+        }
+
+        div.tox .tox-editor-header,
+        div.tox .tox-toolbar-overlord,
+        div.tox .tox-toolbar-overlord > div,
+        div.tox .tox-toolbar,
+        div.tox .tox-toolbar__primary,
+        div.tox .tox-toolbar__overflow {
+            background-color: ~"color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1))" !important;
+            border-color: rgba(255, 255, 255, .09) !important;
+        }
+
+        div.tox .tox-toolbar-overlord > div {
+            border-bottom: 1px solid rgba(255, 255, 255, .09) !important;
+        }
+
+        div.tox .tox-toolbar__group:not(:last-of-type) {
+            border-color: rgba(255, 255, 255, .1) !important;
+        }
+
+        div.tox .tox-tbtn,
+        div.tox .tox-split-button {
+            color: rgba(238, 243, 241, .88) !important;
+
+            svg {
+                fill: rgba(238, 243, 241, .88) !important;
+            }
+
+            &:hover,
+            &:focus {
+                background-color: rgba(255, 255, 255, .1) !important;
+                color: #ffffff !important;
+
+                svg {
+                    fill: #ffffff !important;
+                }
+            }
+        }
+
+        div.tox .tox-tbtn--enabled,
+        div.tox .tox-tbtn--enabled:hover {
+            background-color: ~"color-mix(in srgb, var(--g-accent) 42%, rgba(255, 255, 255, .08))" !important;
+            color: #ffffff !important;
+        }
+
+        div.tox .tox-edit-area {
+            background-color: #ffffff;
+        }
+
+        textarea#composebody {
+            background: @panel-body !important;
+            border: 1px solid rgba(255, 255, 255, .11) !important;
+            color: #eef3f1 !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .06);
+        }
+    }
+
+    #compose-content > .formbuttons {
+        border-top: 1px solid rgba(255, 255, 255, .08);
+
+        a.extwin,
+        a.glass-compose-toggle {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .11);
+            color: rgba(255, 255, 255, .84);
+
+            &:hover,
+            &:focus {
+                background: ~"color-mix(in srgb, var(--g-accent) 28%, rgba(255, 255, 255, .08))";
+                border-color: ~"color-mix(in srgb, var(--g-accent) 58%, rgba(255, 255, 255, .2))";
+                color: #ffffff;
+            }
+        }
+    }
+
+    #layout-sidebar.sidebar-right {
+        #compose-attachments.file-upload {
+            background: @panel-card;
+            border-color: rgba(255, 255, 255, .16);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .05);
+
+            &.droptarget.hover {
+                border-color: var(--g-accent);
+                background: ~"color-mix(in srgb, var(--g-accent) 18%, var(--g-bg2))";
+            }
+
+            .upload-form button.attach {
+                background: rgba(255, 255, 255, .09);
+                border: 1px solid rgba(255, 255, 255, .16);
+                color: #f4f7f6;
+
+                &:hover {
+                    background: ~"color-mix(in srgb, var(--g-accent) 34%, rgba(255, 255, 255, .08))";
+                    border-color: ~"color-mix(in srgb, var(--g-accent) 60%, rgba(255, 255, 255, .22))";
+                }
+            }
+
+            .attachmentslist:not(:empty) {
+                border-top: 1px solid rgba(255, 255, 255, .08);
+
+                li {
+                    background: rgba(255, 255, 255, .045);
+                    border: 1px solid rgba(255, 255, 255, .08);
+
+                    a,
+                    a.filename,
+                    .attachment-name,
+                    .attachment-size {
+                        color: #eef3f1;
+                    }
+
+                    &:hover {
+                        background: ~"color-mix(in srgb, var(--g-accent) 22%, rgba(255, 255, 255, .06))";
+                        border-color: ~"color-mix(in srgb, var(--g-accent) 48%, rgba(255, 255, 255, .16))";
+                    }
+                }
+            }
+        }
+
+        #compose-options.formcontent {
+            background: @panel-card;
+            border: 1px solid rgba(255, 255, 255, .1);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .05);
+
+            .form-group.row {
+                border-bottom: 1px solid rgba(255, 255, 255, .07);
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+
+                .custom-select {
+                    background-color: rgba(0, 0, 0, .24) !important;
+                    border-color: rgba(255, 255, 255, .12) !important;
+                    color: #eef3f1 !important;
+                }
+            }
+        }
+    }
+}
+
+// Dark-mode adaptive Dark Glass canvas for TinyMCE compose editor (toggled via html.glass-mail-dark)
+html.dark-mode.glass-mail-dark body.task-mail.action-compose {
+    #composebodycontainer {
+        div.tox.tox-tinymce {
+            background: ~"color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1))" !important;
+            border: 1px solid rgba(255, 255, 255, .11) !important;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .06);
+        }
+
+        div.tox .tox-edit-area {
+            background-color: ~"color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1))" !important;
+        }
+    }
+}
+
+// TinyMCE floating menus, popups & dialogs in dark mode (replace purple/square defaults with Glass)
+html.dark-mode .tox {
+    .tox-menu,
+    .tox-pop__dialog,
+    .tox-dialog {
+        background: @panel-pop !important;
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border: 1px solid rgba(255, 255, 255, .13) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 14px 38px rgba(0, 0, 0, .38) !important;
+    }
+
+    .tox-dialog__header,
+    .tox-dialog__body,
+    .tox-dialog__footer {
+        background-color: transparent !important;
+        border-color: rgba(255, 255, 255, .09) !important;
+    }
+
+    .tox-collection__item {
+        border-radius: 8px;
+        color: #eef3f1 !important;
+    }
+
+    .tox-collection__item--active,
+    .tox-collection__item--enabled {
+        background-color: ~"color-mix(in srgb, var(--g-accent) 45%, rgba(255, 255, 255, .08))" !important;
+        color: #ffffff !important;
+    }
+}
+
+// Light-mode Compose Glass surfaces
+html:not(.dark-mode) body.task-mail.action-compose {
+    #layout-sidebar.sidebar-right {
+        border-left-color: rgba(0, 0, 0, .07);
+    }
+
+    #compose-headers {
+        background: rgba(255, 255, 255, .76);
+        -webkit-backdrop-filter: @glass-blur;
+        backdrop-filter: @glass-blur;
+        border: 1px solid rgba(255, 255, 255, .86);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, .06), inset 0 1px 0 rgba(255, 255, 255, .95);
+
+        .form-control,
+        .custom-select,
+        ul.recipient-input {
+            background-color: rgba(255, 255, 255, .82);
+            border-color: rgba(0, 0, 0, .1);
+            color: #1d2125;
+        }
+
+        .input-group .input-group-append .input-group-text {
+            background-color: rgba(0, 0, 0, .04);
+            border-color: rgba(0, 0, 0, .1);
+            color: #3a4046;
+
+            &:hover {
+                background-color: ~"color-mix(in srgb, var(--g-accent) 12%, white)";
+                color: var(--g-accent);
+            }
+        }
+
+        .recipient-input li.recipient {
+            background-color: ~"color-mix(in srgb, var(--g-accent) 12%, white)";
+            border: 1px solid ~"color-mix(in srgb, var(--g-accent) 34%, transparent)";
+            color: #1d2125;
+        }
+    }
+
+    #composebodycontainer {
+        div.tox.tox-tinymce {
+            background: rgba(255, 255, 255, .94);
+            border: 1px solid rgba(0, 0, 0, .08) !important;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .06);
+        }
+
+        div.tox .tox-editor-header,
+        div.tox .tox-toolbar-overlord,
+        div.tox .tox-toolbar-overlord > div,
+        div.tox .tox-toolbar,
+        div.tox .tox-toolbar__primary {
+            background-color: rgba(248, 250, 251, .92) !important;
+            border-color: rgba(0, 0, 0, .07) !important;
+        }
+
+        div.tox .tox-toolbar-overlord > div {
+            border-bottom: 1px solid rgba(0, 0, 0, .07) !important;
+        }
+
+        textarea#composebody {
+            background: rgba(255, 255, 255, .92);
+            border: 1px solid rgba(0, 0, 0, .08);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .06);
+        }
+    }
+
+    #compose-content > .formbuttons {
+        border-top: 1px solid rgba(0, 0, 0, .07);
+
+        a.extwin {
+            background: rgba(0, 0, 0, .04);
+            border: 1px solid rgba(0, 0, 0, .08);
+            color: #3a4046;
+
+            &:hover {
+                background: ~"color-mix(in srgb, var(--g-accent) 12%, white)";
+                border-color: ~"color-mix(in srgb, var(--g-accent) 35%, transparent)";
+                color: var(--g-accent);
+            }
+        }
+    }
+
+    #layout-sidebar.sidebar-right {
+        #compose-attachments.file-upload,
+        #compose-options.formcontent {
+            background: rgba(255, 255, 255, .72);
+            border-color: rgba(0, 0, 0, .12);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .04);
+        }
+
+        #compose-attachments.file-upload {
+            .upload-form button.attach {
+                background: rgba(0, 0, 0, .05);
+                border: 1px solid rgba(0, 0, 0, .12);
+                color: #1d2125;
+
+                &:hover {
+                    background: ~"color-mix(in srgb, var(--g-accent) 14%, white)";
+                    border-color: ~"color-mix(in srgb, var(--g-accent) 42%, transparent)";
+                    color: var(--g-accent);
+                }
+            }
+
+            .attachmentslist:not(:empty) {
+                border-top: 1px solid rgba(0, 0, 0, .07);
+
+                li {
+                    background: rgba(255, 255, 255, .82);
+                    border: 1px solid rgba(0, 0, 0, .07);
+
+                    a.filename,
+                    .attachment-name,
+                    .attachment-size {
+                        color: #1d2125;
+                    }
+
+                    a.delete,
+                    a.cancelupload,
+                    a.dropdown {
+                        color: rgba(0, 0, 0, .48);
+
+                        &:hover {
+                            color: #d9383a;
+                        }
+                    }
+                }
+            }
+        }
+
+        #compose-options.formcontent .form-group.row {
+            border-bottom: 1px solid rgba(0, 0, 0, .06);
+
+            &:last-child {
+                border-bottom: 0;
+            }
+        }
+    }
+}

@@ -1,1 +1,150 @@
 @import "embed";
+
+// ---------- Glass TinyMCE Editor & Embedded Content ----------
+:root {
+    --g-accent: #5b46b8;
+    --g-bg1: #232b66;
+    --g-bg2: #14132b;
+    --g-bg3: #2d2563;
+}
+
+html,
+body.mce-content-body {
+    background-color: #ffffff;
+}
+
+.mce-content-body {
+    margin: 0 !important;
+    padding: 24px 28px !important;
+    min-height: 260px;
+    box-sizing: border-box;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #22262a;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+
+    > p:first-child {
+        margin-top: 0;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    // Modern clean blockquote (replaces 1998 #1010ff neon blue bar)
+    blockquote {
+        border-left: 3px solid ~"color-mix(in srgb, var(--g-accent) 58%, #b8c2cc)";
+        border-radius: 0 10px 10px 0;
+        background-color: rgba(0, 0, 0, .025);
+        margin: .9rem 0;
+        padding: .75rem 1.05rem;
+    }
+
+    // Soften TinyMCE visual-aid dotted table outlines
+    .mce-item-table,
+    .mce-item-table td,
+    .mce-item-table th,
+    .mce-item-table caption {
+        border: 1px dashed rgba(128, 128, 128, .22) !important;
+    }
+}
+
+// Dark Glass canvas inside TinyMCE (synced from glass.js; zero DOM mutation of outgoing mail HTML)
+html.dark-mode.glass-mail-dark {
+    color-scheme: dark;
+    background-color: ~"color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1))" !important;
+    scrollbar-color: rgba(255, 255, 255, .22) transparent;
+
+    ::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: rgba(255, 255, 255, .22);
+        border-radius: 999px;
+    }
+
+    body.mce-content-body {
+        background-color: ~"color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1))" !important;
+        color: #eef3f1;
+        caret-color: ~"hsl(from var(--g-accent) h calc(s * 1.4) 72%)";
+
+        a {
+            color: ~"hsl(from var(--g-accent) h calc(s * 1.45) 74%)";
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, .14);
+        }
+
+        blockquote {
+            border-left-color: ~"color-mix(in srgb, var(--g-accent) 70%, white)";
+            background-color: rgba(255, 255, 255, .04);
+            color: rgba(238, 243, 241, .88);
+        }
+
+        // Lift common dark inline text in quoted replies without touching outgoing HTML attributes
+        [style*="color: #000"],
+        [style*="color:#000"],
+        [style*="color: black"],
+        [style*="color:black"],
+        [style*="color: rgb(0, 0, 0)"],
+        [style*="color: #111"],
+        [style*="color: #222"],
+        [style*="color: #333"],
+        [style*="color: #231f20"],
+        [style*="color: #1f2328"],
+        [style*="color: #01001f"] {
+            color: #eef3f1 !important;
+        }
+
+        [style*="color: #444"],
+        [style*="color: #555"],
+        [style*="color: #666"],
+        [style*="color: #777"],
+        [style*="color: #3c4043"],
+        [style*="color: #5f6368"] {
+            color: #bcc8c3 !important;
+        }
+
+        // Keep quoted signature/newsletter tables containing logos readable on a clean rounded light plaque
+        blockquote > table:has(img),
+        blockquote > div > table:has(img) {
+            background-color: rgba(255, 255, 255, .96) !important;
+            color: #22262a !important;
+            border-radius: 10px;
+            border-collapse: separate;
+            padding: 8px 10px;
+            margin: .5rem 0;
+
+            [style*="color: #000"],
+            [style*="color:#000"],
+            [style*="color: black"],
+            [style*="color:black"],
+            [style*="color: rgb(0, 0, 0)"],
+            [style*="color: #111"],
+            [style*="color: #222"],
+            [style*="color: #333"],
+            [style*="color: #231f20"],
+            [style*="color: #1f2328"],
+            [style*="color: #01001f"] {
+                color: #22262a !important;
+            }
+
+            [style*="color: #444"],
+            [style*="color: #555"],
+            [style*="color: #666"],
+            [style*="color: #777"],
+            [style*="color: #3c4043"],
+            [style*="color: #5f6368"] {
+                color: #525860 !important;
+            }
+
+            a {
+                color: #0066b3;
+            }
+        }
+    }
+}

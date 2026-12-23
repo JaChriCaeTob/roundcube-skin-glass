@@ -109,7 +109,36 @@
         }
     }
 
-    function applyMailMode(doc, mode) {
+    function syncEditorFrames(doc, c, mode) {
+        if (!doc) { return; }
+        var isDarkUi = doc.documentElement.classList.contains('dark-mode');
+        var iframes = doc.querySelectorAll('iframe.tox-edit-area__iframe, iframe#composebody_ifr');
+        for (var i = 0; i < iframes.length; i++) {
+            try {
+                var fdoc = iframes[i].contentDocument;
+                if (!fdoc || !fdoc.documentElement) { continue; }
+                var fs = fdoc.documentElement.style;
+                fs.setProperty('--g-accent', c.accent);
+                fs.setProperty('--g-bg1', c.bg1);
+                fs.setProperty('--g-bg2', c.bg2);
+                fs.setProperty('--g-bg3', c.bg3);
+                fs.setProperty('--g-alpha', (c.alpha / 100).toString());
+                fs.setProperty('--g-blur', c.blur + 'px');
+                fdoc.documentElement.classList.toggle('dark-mode', isDarkUi);
+                fdoc.documentElement.classList.toggle('glass-mail-dark', isDarkUi && mode === 'dark');
+            } catch (e) { }
+        }
+    }
+
+    function updateToggleButton(btn, isDark) {
+        if (!btn) { return; }
+        btn.classList.toggle('is-paper', !isDark);
+        btn.textContent = isDark ? t('toggleToPaper') : t('toggleToDark');
+        btn.title = isDark ? t('toggleToPaperTitle') : t('toggleToDarkTitle');
+        btn.setAttribute('aria-pressed', isDark ? 'false' : 'true');
+    }
+
+    function applyMailMode(doc, mode, colors) {
         var root = doc.documentElement;
         var isDark = mode === 'dark';
         if (isDark) {
@@ -117,13 +146,9 @@
         } else {
             root.classList.remove('glass-mail-dark');
         }
-        var btn = doc.querySelector('#message-header .header-links a.glass-mail-toggle');
-        if (btn) {
-            btn.classList.toggle('is-paper', !isDark);
-            btn.textContent = isDark ? t('toggleToPaper') : t('toggleToDark');
-            btn.title = isDark ? t('toggleToPaperTitle') : t('toggleToDarkTitle');
-            btn.setAttribute('aria-pressed', isDark ? 'false' : 'true');
-        }
+        updateToggleButton(doc.querySelector('#message-header .header-links a.glass-mail-toggle'), isDark);
+        updateToggleButton(doc.querySelector('#compose-content .formbuttons a.glass-compose-toggle'), isDark);
+        syncEditorFrames(doc, colors || load(), mode);
     }
 
     function apply(doc, c) {
@@ -135,7 +160,7 @@
         s.setProperty('--g-alpha', (c.alpha / 100).toString());
         s.setProperty('--g-blur', c.blur + 'px');
         var mode = (doc === document && mailOverride) ? mailOverride : c.mailTheme;
-        applyMailMode(doc, mode);
+        applyMailMode(doc, mode, c);
     }
 
     // Apply immediately (before first paint) and keep other frames/tabs in sync
@@ -742,10 +767,70 @@
         }
     }
 
+    function enhanceCompose() {
+        var bodyContainer = document.getElementById('composebodycontainer') || document.querySelector('.html-editor');
+        if (!bodyContainer) { return; }
+
+        function bindFrames() {
+            var c = load();
+            var mode = mailOverride || c.mailTheme;
+            var iframes = document.querySelectorAll('iframe.tox-edit-area__iframe, iframe#composebody_ifr');
+            for (var i = 0; i < iframes.length; i++) {
+                var ifr = iframes[i];
+                if (!ifr.dataset.glassBound) {
+                    ifr.dataset.glassBound = '1';
+                    ifr.addEventListener('load', function () {
+                        var cur = load();
+                        syncEditorFrames(document, cur, mailOverride || cur.mailTheme);
+                    });
+                }
+            }
+            syncEditorFrames(document, c, mode);
+        }
+
+        bindFrames();
+
+        // TinyMCE mounts its iframe asynchronously after DOMContentLoaded and may remount on format toggle
+        if (window.MutationObserver) {
+            new MutationObserver(bindFrames).observe(bodyContainer, { childList: true, subtree: true });
+            new MutationObserver(function () {
+                var cur = load();
+                syncEditorFrames(document, cur, mailOverride || cur.mailTheme);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
+        }
+
+        // Add 1-click Original / Dark toggle pill in the compose footer bar (dark mode only)
+        if (document.documentElement.classList.contains('dark-mode')) {
+            var footer = document.querySelector('#compose-content > .formbuttons');
+            if (footer && !footer.querySelector('a.glass-compose-toggle')) {
+                var right = footer.querySelector('.float-right');
+                if (!right) {
+                    right = document.createElement('div');
+                    right.className = 'float-right';
+                    footer.appendChild(right);
+                }
+                var btn = document.createElement('a');
+                btn.href = '#glass-compose-theme';
+                btn.className = 'glass-compose-toggle';
+                btn.setAttribute('role', 'button');
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var next = document.documentElement.classList.contains('glass-mail-dark') ? 'paper' : 'dark';
+                    mailOverride = next;
+                    applyMailMode(document, next);
+                });
+                right.insertBefore(btn, right.firstChild);
+                updateToggleButton(btn, document.documentElement.classList.contains('glass-mail-dark'));
+            }
+        }
+    }
+
     function enhanceOpenMail() {
-        if (!document.getElementById('message-header')) { return; }
-        enhanceHeader();
-        enhanceHtmlParts();
+        if (document.getElementById('message-header')) {
+            enhanceHeader();
+            enhanceHtmlParts();
+        }
+        enhanceCompose();
     }
 
     if (document.readyState === 'loading') {

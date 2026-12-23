@@ -187,3 +187,144 @@ html:not(.touch) ::-webkit-scrollbar-thumb {
 .rcmail-inline-buttons {
   margin: 0;
 }
+:root {
+  --g-accent: #5b46b8;
+  --g-bg1: #232b66;
+  --g-bg2: #14132b;
+  --g-bg3: #2d2563;
+}
+html,
+body.mce-content-body {
+  background-color: #ffffff;
+}
+.mce-content-body {
+  margin: 0 !important;
+  padding: 24px 28px !important;
+  min-height: 260px;
+  box-sizing: border-box;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #22262a;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+.mce-content-body > p:first-child {
+  margin-top: 0;
+}
+.mce-content-body img {
+  max-width: 100%;
+}
+.mce-content-body blockquote {
+  border-left: 3px solid color-mix(in srgb, var(--g-accent) 58%, #b8c2cc);
+  border-radius: 0 10px 10px 0;
+  background-color: rgba(0, 0, 0, 0.025);
+  margin: 0.9rem 0;
+  padding: 0.75rem 1.05rem;
+}
+.mce-content-body .mce-item-table,
+.mce-content-body .mce-item-table td,
+.mce-content-body .mce-item-table th,
+.mce-content-body .mce-item-table caption {
+  border: 1px dashed rgba(128, 128, 128, 0.22) !important;
+}
+html.dark-mode.glass-mail-dark {
+  color-scheme: dark;
+  background-color: color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1)) !important;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+html.dark-mode.glass-mail-dark ::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+html.dark-mode.glass-mail-dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+html.dark-mode.glass-mail-dark body.mce-content-body {
+  background-color: color-mix(in srgb, var(--g-bg2) 86%, var(--g-bg1)) !important;
+  color: #eef3f1;
+  caret-color: hsl(from var(--g-accent) h calc(s * 1.4) 72%);
+}
+html.dark-mode.glass-mail-dark body.mce-content-body a {
+  color: hsl(from var(--g-accent) h calc(s * 1.45) 74%);
+}
+html.dark-mode.glass-mail-dark body.mce-content-body hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote {
+  border-left-color: color-mix(in srgb, var(--g-accent) 70%, white);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: rgba(238, 243, 241, 0.88);
+}
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #000"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color:#000"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: black"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color:black"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: rgb(0, 0, 0)"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #111"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #222"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #333"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #231f20"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #1f2328"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #01001f"] {
+  color: #eef3f1 !important;
+}
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #444"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #555"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #666"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #777"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #3c4043"],
+html.dark-mode.glass-mail-dark body.mce-content-body [style*="color: #5f6368"] {
+  color: #bcc8c3 !important;
+}
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img),
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #22262a !important;
+  border-radius: 10px;
+  border-collapse: separate;
+  padding: 8px 10px;
+  margin: 0.5rem 0;
+}
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #000"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #000"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color:#000"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color:#000"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: black"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: black"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color:black"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color:black"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: rgb(0, 0, 0)"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: rgb(0, 0, 0)"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #111"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #111"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #222"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #222"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #333"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #333"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #231f20"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #231f20"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #1f2328"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #1f2328"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #01001f"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #01001f"] {
+  color: #22262a !important;
+}
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #444"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #444"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #555"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #555"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #666"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #666"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #777"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #777"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #3c4043"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #3c4043"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) [style*="color: #5f6368"],
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) [style*="color: #5f6368"] {
+  color: #525860 !important;
+}
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > table:has(img) a,
+html.dark-mode.glass-mail-dark body.mce-content-body blockquote > div > table:has(img) a {
+  color: #0066b3;
+}
